@@ -261,7 +261,9 @@
 
      Applied to rent only. The vacancy-gap charge is added afterwards and is NOT
      discounted, matching the engine's order of operations. */
-  var LOS_DISCOUNT = { 1: 0, 3: 4, 6: 5, 12: 8 };
+  /* 30 Nov 2026: 6-month 5% -> 6%, 12-month 8% -> 9%, to match the engine's
+     saved config (Supabase config row, losDiscount). */
+  var LOS_DISCOUNT = { 1: 0, 3: 4, 6: 6, 12: 9 };
 
   function losDiscountPct(months) {
     var m = Math.max(1, months);
