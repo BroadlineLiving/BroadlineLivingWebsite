@@ -174,6 +174,13 @@ const BROADLINE_UNITS = {
     rooms: 1,                    // alcove studio
     applicationPropertyId: "046ac80b-cb07-403a-bad8-40b033ed1e4d"
   },
+  "knox-4b": {
+    name: "The Knox",
+    unitLabel: "Unit 4B",
+    ruPropertyId: "6973738",
+    rooms: 2,                    // 1BR
+    applicationPropertyId: null  // not created in the application app yet
+  },
   "knox-6b": {
     name: "The Knox",
     unitLabel: "Unit 6B",
