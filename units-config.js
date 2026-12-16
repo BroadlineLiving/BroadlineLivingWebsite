@@ -180,6 +180,13 @@ const BROADLINE_UNITS = {
     rooms: 1,                    // alcove studio
     applicationPropertyId: "046ac80b-cb07-403a-bad8-40b033ed1e4d"
   },
+  "monterey-php": {
+    name: "The Monterey",
+    unitLabel: "Unit PHP",
+    ruPropertyId: "6972681",
+    rooms: 2,                    // 1BR (junior one-bedroom)
+    applicationPropertyId: null  // not created in the application app yet
+  },
   "knox-4b": {
     name: "The Knox",
     unitLabel: "Unit 4B",
