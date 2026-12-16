@@ -173,6 +173,12 @@ the "View All N Photos" count, the description, both amenity lists.
 
 **5. `sitemap.xml`** — one `<url>`.
 
+**6. SEO** — from the repo root run `python3 tools/unit-seo.py .` (keyword title,
+share image and schema.org data on every unit page) then
+`python3 tools/build-landing-pages.py .` (rebuilds the `furnished-*.html`
+landing pages from the unit pages). A neighborhood gets its own landing page
+once it has 2 units; add that new page to `sitemap.xml`.
+
 Then verify locally before pushing:
 
 ```bash
