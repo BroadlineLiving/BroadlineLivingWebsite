@@ -109,7 +109,7 @@ const BROADLINE_UNITS = {
     name: "10 Waterside Plaza",
     unitLabel: "Unit 20B",
     ruPropertyId: "6965728",
-    rooms: 4,                    // 3BR
+    rooms: 3,                    // 2BR
     applicationPropertyId: null  // not created in the application app yet
   },
   "axel-24g": {
