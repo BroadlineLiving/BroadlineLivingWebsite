@@ -60,13 +60,20 @@ function firstMoveInDay(now = new Date()) {
 
 /* Fetches and parses a unit's live busy ranges. Returns [] on any
    fetch failure so a feed hiccup shows "fully open" rather than
-   crashing the calendar — caller should still treat that cautiously. */
-async function fetchBusyRanges(ruApartmentId) {
+   crashing the calendar — caller should still treat that cautiously.
+
+   `extraBlocked` is the unit's hand-entered `blocked` list from units-config,
+   merged on top of the feed. Since Airbnb moved to Andora (Dec 2026), Airbnb
+   bookings no longer reach the Rentals United feed, so a booking can be
+   blocked here by hand until the new feeds are in. */
+async function fetchBusyRanges(ruApartmentId, extraBlocked) {
   try {
     const res = await fetch(icalUrlFor(ruApartmentId));
     if (!res.ok) throw new Error('iCal fetch failed: ' + res.status);
     const text = await res.text();
-    return parseICalBusyRanges(text);
+    const manual = (extraBlocked || []).filter(b => b && b.start && b.end)
+      .map(b => ({ start: b.start, end: b.end }));
+    return parseICalBusyRanges(text).concat(manual);
   } catch (err) {
     console.error('Availability fetch failed for', ruApartmentId, err);
     return null; // null = unknown/failed, distinct from [] = confirmed open

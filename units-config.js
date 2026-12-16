@@ -65,6 +65,12 @@
      blocked            [{start,end}] ISO ranges to block by hand. THERE IS NO
                         LIVE CALENDAR for these homes — if one gets booked,
                         add the range here or the site will keep selling it.
+
+   Any Rentals United home can also carry a top-level `blocked: [{start,end}]`
+   (start = check-in, end = checkout day, which stays free). It is merged on top
+   of the iCal feed. Use it for bookings the feed doesn't show, e.g. Airbnb
+   bookings since Airbnb moved to Andora in Dec 2026. Remove the entries once the
+   new feeds are in.
    ============================================================ */
 
 /* Rental application app. The apply link is a PUBLIC route — no token, no
@@ -333,7 +339,9 @@ const BROADLINE_UNITS = {
     unitLabel: "Unit 518",
     ruPropertyId: "6954975",
     rooms: 2,                    // 1BR
-    applicationPropertyId: "024815d2-f81b-4932-a4d7-c69292b8239a"
+    applicationPropertyId: "024815d2-f81b-4932-a4d7-c69292b8239a",
+    // Airbnb HMQMSQ88R9 (Danny), booked 16 Dec via Andora; end = checkout day
+    blocked: [{ start: "2026-12-16", end: "2027-01-31" }]
   },
   "lawrence-2404": {
     name: "Lawrence Tower",

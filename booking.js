@@ -109,7 +109,7 @@
     var direct = this.unit.directLet;
     Promise.all([
       direct ? Promise.resolve(window.BroadlineAvailability.directBusyRanges(direct))
-             : window.BroadlineAvailability.fetchBusyRanges(this.unit.ruPropertyId),
+             : window.BroadlineAvailability.fetchBusyRanges(this.unit.ruPropertyId, this.unit.blocked),
       window.BroadlineRates.ratesFor(this.unit)
     ]).then(function (res) {
       var ranges = res[0], rates = res[1];
@@ -1132,7 +1132,7 @@
          request — so the badge is as real as any other, it just isn't live. */
       var ranges$ = u.directLet
         ? Promise.resolve(window.BroadlineAvailability.directBusyRanges(u.directLet))
-        : window.BroadlineAvailability.fetchBusyRanges(u.ruPropertyId);
+        : window.BroadlineAvailability.fetchBusyRanges(u.ruPropertyId, u.blocked);
       return ranges$.then(function (ranges) {
         // null = the feed failed. Don't claim "fully booked" off a network
         // error; hide the badge and let the card sort with the undated ones.
