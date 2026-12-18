@@ -318,7 +318,9 @@ const BROADLINE_UNITS = {
     unitLabel: "Unit 11J",
     ruPropertyId: "6877864",
     rooms: 1,                    // studio
-    applicationPropertyId: "bfa8b33d-d05a-4bdc-8d72-e668d9986339"
+    applicationPropertyId: "bfa8b33d-d05a-4bdc-8d72-e668d9986339",
+    // Airbnb HMQDFKCK4Q (Fred), booked 18 Dec via Andora; end = checkout day
+    blocked: [{ start: "2026-12-29", end: "2027-01-30" }]
   },
   "park-ave-10a": {
     name: "Monterey at Park",
