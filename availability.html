@@ -450,7 +450,8 @@
       html:'<div class="pin-num" data-pin="'+b.id+'">'+count+'</div>',
       iconSize:[40,36], iconAnchor:[20,18]
     });
-    const m = L.marker([b.lat, b.lng], {icon}).addTo(map);
+    // Bigger counts stack on top when pins overlap. Leaflet's default order is by latitude.
+    const m = L.marker([b.lat, b.lng], {icon, zIndexOffset: count * 1000}).addTo(map);
 
     let unitsHtml = '';
     b.units.forEach(u => {
