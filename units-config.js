@@ -192,7 +192,9 @@ const BROADLINE_UNITS = {
     unitLabel: "Unit 4B",
     ruPropertyId: "6973738",
     rooms: 2,                    // 1BR
-    applicationPropertyId: null  // not created in the application app yet
+    applicationPropertyId: null, // not created in the application app yet
+    // Airbnb HMEB4DW5PA (Jeffrey), booked 21 Dec via Andora; end = checkout day
+    blocked: [{ start: "2027-01-08", end: "2027-02-25" }]
   },
   "knox-6b": {
     name: "The Knox",
