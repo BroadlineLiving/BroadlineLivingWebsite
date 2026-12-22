@@ -299,7 +299,9 @@ const BROADLINE_UNITS = {
     unitLabel: "Unit 5C",
     ruPropertyId: "6834092",
     rooms: 2,                    // 1BR
-    applicationPropertyId: "cb69ad10-ca92-4671-bde5-6c8f941b8db0"
+    applicationPropertyId: "cb69ad10-ca92-4671-bde5-6c8f941b8db0",
+    // Cancelled Airbnb stay that Rentals United still shows as confirmed.
+    ignoreFeed: [{ start: "2027-01-29", end: "2027-03-31" }]
   },
   "park-row-14g": {
     name: "15 Park Row",
