@@ -187,6 +187,13 @@ const BROADLINE_UNITS = {
     rooms: 2,                    // 1BR (junior one-bedroom)
     applicationPropertyId: null  // not created in the application app yet
   },
+  "monterey-28m": {
+    name: "The Monterey",
+    unitLabel: "Unit 28M",
+    ruPropertyId: "6973902",
+    rooms: 2,                    // 1BR
+    applicationPropertyId: null  // not created in the application app yet
+  },
   "knox-4b": {
     name: "The Knox",
     unitLabel: "Unit 4B",
@@ -302,6 +309,14 @@ const BROADLINE_UNITS = {
     applicationPropertyId: "cb69ad10-ca92-4671-bde5-6c8f941b8db0",
     // Cancelled Airbnb stay that Rentals United still shows as confirmed.
     ignoreFeed: [{ start: "2027-01-29", end: "2027-03-31" }]
+  },
+  "park-row-6a": {
+    name: "15 Park Row",
+    unitLabel: "Unit 6A",
+    ruPropertyId: null,          // not on Rentals United
+    inquiryOnly: true,           // no published rates or calendar feed yet
+    rooms: 2,                    // 1BR
+    applicationPropertyId: null  // not created in the application app yet
   },
   "park-row-14g": {
     name: "15 Park Row",
