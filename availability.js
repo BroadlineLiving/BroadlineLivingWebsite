@@ -1,16 +1,16 @@
 /* ============================================================
-   BROADLINE LIVING — LIVE AVAILABILITY (Rentals United iCal)
+   BROADLINE LIVING — LIVE AVAILABILITY (Andora iCal)
    Fetches each unit's public iCal feed directly (CORS-open) and
    exposes booked date ranges + earliest-available date. No backend,
    no build step — just a client-side fetch + a tiny VEVENT parser.
    ============================================================ */
 
-function icalUrlFor(ruApartmentId) {
-  return `https://new.rentalsunited.com/iCal/iCal.ashx?apa=${ruApartmentId}&google=1`;
+function icalUrlFor(icalId) {
+  return `https://api.rovetravel.com/v2/ical/${icalId}.ics`;
 }
 
 /* Parses DTSTART/DTEND (VALUE=DATE, all-day) pairs out of a VEVENT block.
-   RU's feed uses whole-day blocks tagged SUMMARY:Unavailable. */
+   Andora's feed uses whole-day blocks tagged Reserved or Not available. */
 function parseICalBusyRanges(icalText) {
   const ranges = [];
   const events = icalText.split('BEGIN:VEVENT').slice(1);
@@ -63,27 +63,18 @@ function firstMoveInDay(now = new Date()) {
    crashing the calendar — caller should still treat that cautiously.
 
    `extraBlocked` is the unit's hand-entered `blocked` list from units-config,
-   merged on top of the feed. Since Airbnb moved to Andora (Dec 2026), Airbnb
-   bookings no longer reach the Rentals United feed, so a booking can be
-   blocked here by hand until the new feeds are in.
-
-   `ignoreFeed` is the opposite: ranges the feed still carries for a stay that
-   was cancelled after Airbnb left Rentals United, which RU will not release.
-   Only an exact start and end match is dropped, so anything else in the feed
-   still blocks. */
-async function fetchBusyRanges(ruApartmentId, extraBlocked, ignoreFeed) {
+   merged on top of the feed. */
+async function fetchBusyRanges(icalId, extraBlocked) {
+  if (!icalId) return null; // no calendar yet: unknown, not open
   try {
-    const res = await fetch(icalUrlFor(ruApartmentId));
+    const res = await fetch(icalUrlFor(icalId));
     if (!res.ok) throw new Error('iCal fetch failed: ' + res.status);
     const text = await res.text();
     const manual = (extraBlocked || []).filter(b => b && b.start && b.end)
       .map(b => ({ start: b.start, end: b.end }));
-    const stale = ignoreFeed || [];
-    return parseICalBusyRanges(text)
-      .filter(r => !stale.some(s => s && s.start === r.start && s.end === r.end))
-      .concat(manual);
+    return parseICalBusyRanges(text).concat(manual);
   } catch (err) {
-    console.error('Availability fetch failed for', ruApartmentId, err);
+    console.error('Availability fetch failed for', icalId, err);
     return null; // null = unknown/failed, distinct from [] = confirmed open
   }
 }

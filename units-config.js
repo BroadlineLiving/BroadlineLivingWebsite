@@ -18,8 +18,13 @@
 
    FIELDS
      name / unitLabel      display only
-     ruPropertyId          Rentals United PropertyID. Also the key
-                           this site uses to look up published rates.
+     ruPropertyId          Rentals United PropertyID. Only used as the key
+                           for looking up published rates.
+     icalId                Id of the home's Andora "Export-only" calendar link
+                           (master sheet, Units tab). Availability comes from
+                           here. Never use Andora's two-way sync link: it omits
+                           imported stays and carries guests' first names.
+                           Turning a link off and on in Andora makes a new id.
      rooms                 bedrooms + 1 (the living room counts;
                            a studio is 1). Drives the $2/room/night
                            portion of NYC occupancy tax.
@@ -66,11 +71,9 @@
                         LIVE CALENDAR for these homes — if one gets booked,
                         add the range here or the site will keep selling it.
 
-   Any Rentals United home can also carry a top-level `blocked: [{start,end}]`
-   (start = check-in, end = checkout day, which stays free). It is merged on top
-   of the iCal feed. Use it for bookings the feed doesn't show, e.g. Airbnb
-   bookings since Airbnb moved to Andora in Dec 2026. Remove the entries once the
-   new feeds are in.
+   Any home with a live calendar can also carry a top-level
+   `blocked: [{start,end}]` (start = check-in, end = checkout day, which stays
+   free). It is merged on top of the feed, for dates the feed doesn't show.
    ============================================================ */
 
 /* Rental application app. The apply link is a PUBLIC route — no token, no
@@ -84,6 +87,7 @@ const BROADLINE_UNITS = {
     name: "59 Thompson Street",
     unitLabel: "Unit B",
     ruPropertyId: "5204221",
+    icalId: "uXnZaVuzWhJYmZc7cghxYx",
     rooms: 1,                    // studio
     applicationPropertyId: "01fc418d-ce98-460e-94d3-5f45458dd15f"
   },
@@ -91,6 +95,7 @@ const BROADLINE_UNITS = {
     name: "30 Waterside Plaza",
     unitLabel: "Unit 22F",
     ruPropertyId: "5011089",
+    icalId: "0PoMa1H5EijJisrnsmnBuB",
     rooms: 4,                    // 3BR
     // CANONICAL 22F record (6 applications, created 2026-08-03). A second,
     // older 22F record exists — 265c8807-5c41-45fe-9a68-4d041910c89a, with 5
@@ -102,6 +107,7 @@ const BROADLINE_UNITS = {
     name: "10 Waterside Plaza",
     unitLabel: "Unit 31F",
     ruPropertyId: "5426310",
+    icalId: "7iShVTRPtAL4wzXoXTF31L",
     rooms: 4,                    // 3BR
     applicationPropertyId: "e8143060-e2f7-4756-841a-529ad3174d0b"
   },
@@ -109,6 +115,7 @@ const BROADLINE_UNITS = {
     name: "10 Waterside Plaza",
     unitLabel: "Unit 20B",
     ruPropertyId: "6965728",
+    icalId: "DYo3usSVyCNx9bBuPO3Qxq",
     rooms: 3,                    // 2BR
     applicationPropertyId: null  // not created in the application app yet
   },
@@ -116,6 +123,7 @@ const BROADLINE_UNITS = {
     name: "The Axel",
     unitLabel: "Unit 24G",
     ruPropertyId: "5011093",
+    icalId: "kCMnbHXJULRcQJWTPUWw6K",
     rooms: 2,                    // 1BR
     applicationPropertyId: "8f9234e0-2b9c-4df5-92d7-6dec88cb0500"
   },
@@ -123,6 +131,7 @@ const BROADLINE_UNITS = {
     name: "The Axel",
     unitLabel: "Unit 21B",
     ruPropertyId: "5011094",
+    icalId: "yem3LE2SBfZrYdyqU3OdGl",
     rooms: 2,                    // 1BR
     applicationPropertyId: "b0f0c4e9-78f4-4802-9ba5-0c254f83e863"
   },
@@ -130,6 +139,7 @@ const BROADLINE_UNITS = {
     name: "The Axel",
     unitLabel: "Unit 27B",
     ruPropertyId: "5011097",
+    icalId: "lgtgVIJUmnVbWFjOtKiy0o",
     rooms: 2,                    // 1BR
     applicationPropertyId: "495841cc-032e-4def-b257-1c1fb2cc3469"
   },
@@ -137,6 +147,7 @@ const BROADLINE_UNITS = {
     name: "7 Rivington Street",
     unitLabel: "Unit 10",
     ruPropertyId: "5011099",
+    icalId: "6iTINZazmPAR4ywM2R9KeV",
     rooms: 3,                    // 2BR
     // The app's record has no unitInfo set ("7 rivington", unit blank). Fine
     // for routing — the id is what matters — but worth Jack filling in so
@@ -147,6 +158,7 @@ const BROADLINE_UNITS = {
     name: "The Aurora",
     unitLabel: "Unit 2301",
     ruPropertyId: "5400606",
+    icalId: "5vfdd5DS0U7bZqFtKwKpgy",
     rooms: 1,                    // studio
     applicationPropertyId: "53be119f-ef6c-49a7-8f60-84d297c23693"
   },
@@ -154,6 +166,7 @@ const BROADLINE_UNITS = {
     name: "The Shenandoah",
     unitLabel: "Unit 10A",
     ruPropertyId: "5777690",
+    icalId: "wF8ZwQsrJbJgZlmT62MUlA",
     rooms: 2,                    // 1BR
     applicationPropertyId: "cdf4538f-645b-411e-ae13-19bbf73603e6"
   },
@@ -161,13 +174,17 @@ const BROADLINE_UNITS = {
     name: "The Shenandoah",
     unitLabel: "Unit 9E",
     ruPropertyId: "6533993",
+    icalId: "NmZmMO4hzB6Yfl9e4GpKZI",
     rooms: 1,                    // studio
-    applicationPropertyId: "22238ba0-d18f-4d68-8f25-376bb97506de"
+    applicationPropertyId: "22238ba0-d18f-4d68-8f25-376bb97506de",
+    // Booked in the Bookings Log but open in the feed; end = checkout day
+    blocked: [{ start: "2026-12-31", end: "2027-01-01" }]
   },
   "east-77th-2c": {
     name: "324 East 77th Street",
     unitLabel: "Unit 2C",
     ruPropertyId: "6613993",
+    icalId: "4KHVGy0vPyAKACrBqrtTqT",
     rooms: 2,                    // 1BR
     /* Not yet created in the rental-application app; Apply falls back to the
        inquiry form until it is. */
@@ -177,6 +194,7 @@ const BROADLINE_UNITS = {
     name: "Riverwatch",
     unitLabel: "Unit 117",
     ruPropertyId: "6632867",
+    icalId: "DTfXy8hpotp2Dylce1cm3P",
     rooms: 1,                    // alcove studio
     applicationPropertyId: "046ac80b-cb07-403a-bad8-40b033ed1e4d"
   },
@@ -184,6 +202,7 @@ const BROADLINE_UNITS = {
     name: "The Monterey",
     unitLabel: "Unit PHP",
     ruPropertyId: "6972681",
+    icalId: "ZCn1P6bLuyMQpIzRMPLOaE",
     rooms: 2,                    // 1BR (junior one-bedroom)
     applicationPropertyId: null  // not created in the application app yet
   },
@@ -191,6 +210,7 @@ const BROADLINE_UNITS = {
     name: "The Monterey",
     unitLabel: "Unit 28M",
     ruPropertyId: "6973902",
+    icalId: "dw2qtmmVQo5LMtRlI18LQO",
     rooms: 2,                    // 1BR
     applicationPropertyId: null  // not created in the application app yet
   },
@@ -198,15 +218,15 @@ const BROADLINE_UNITS = {
     name: "The Knox",
     unitLabel: "Unit 4B",
     ruPropertyId: "6973738",
+    icalId: "PSF9UQMmc3ayKSQTspWwVF",
     rooms: 2,                    // 1BR
-    applicationPropertyId: null, // not created in the application app yet
-    // Airbnb HMEB4DW5PA (Jeffrey), booked 21 Dec via Andora; end = checkout day
-    blocked: [{ start: "2027-01-08", end: "2027-02-25" }]
+    applicationPropertyId: null // not created in the application app yet
   },
   "knox-6b": {
     name: "The Knox",
     unitLabel: "Unit 6B",
     ruPropertyId: "6715561",
+    icalId: "YDEQtz8VID9A78nXEmvpnu",
     rooms: 2,                    // 1BR
     applicationPropertyId: "563756a6-e3ce-4364-a5cf-4fc1d2add9d6"
   },
@@ -214,6 +234,7 @@ const BROADLINE_UNITS = {
     name: "The Knox",
     unitLabel: "Unit 7B",
     ruPropertyId: "6740065",
+    icalId: "G6YcROKFdTCfKfKRiqJwv5",
     rooms: 2,                    // 1BR
     applicationPropertyId: "5216451d-513b-4b7d-96c8-92dec4b91b86"
   },
@@ -221,6 +242,7 @@ const BROADLINE_UNITS = {
     name: "Pacific House",
     unitLabel: "Unit 504",
     ruPropertyId: "6667272",
+    icalId: "TAAWwA7Q3uXSRWTaYJofS7",
     rooms: 2,                    // 1BR
     applicationPropertyId: "43bcbc65-9349-42cc-bdf7-c3597fd38a1c"
   },
@@ -228,6 +250,7 @@ const BROADLINE_UNITS = {
     name: "The Shenandoah",
     unitLabel: "Unit 10F",
     ruPropertyId: "6494950",
+    icalId: "2JaXe9OZdPtJKI76jYAFQa",
     rooms: 3,                    // 2BR
     applicationPropertyId: "5b93324f-1276-4bf2-8e40-c0214602525f"
   },
@@ -235,6 +258,7 @@ const BROADLINE_UNITS = {
     name: "Atlas New York",
     unitLabel: "Unit 34H",
     ruPropertyId: "5957043",
+    icalId: "JGa1S5w4dJGWAj8mesiT73",
     rooms: 3,                    // flex 2BR — living room + 2 bedrooms
     applicationPropertyId: "ec4cab02-87b3-4627-99b7-66c1dc63e44e"
   },
@@ -242,6 +266,7 @@ const BROADLINE_UNITS = {
     name: "Atlas New York",
     unitLabel: "Unit 39H",
     ruPropertyId: "5957163",
+    icalId: "aFYJ35lYewlHzQXfAlTKW9",
     rooms: 3,                    // flex 2BR — living room + 2 bedrooms
     applicationPropertyId: "7b2dbc85-c78f-4f43-9ae6-20cb437c80cf"
   },
@@ -249,6 +274,7 @@ const BROADLINE_UNITS = {
     name: "Atlas New York",
     unitLabel: "Unit 12E",
     ruPropertyId: "6442281",
+    icalId: "jCu31jjbqsvQwFgbRUVNiO",
     rooms: 2,                   // 1BR
     applicationPropertyId: "c52539ae-3d56-4209-a82c-54f2c7fd9f96"
   },
@@ -256,6 +282,7 @@ const BROADLINE_UNITS = {
     name: "Atlas New York",
     unitLabel: "Unit 12B",
     ruPropertyId: "6442498",
+    icalId: "9qRRXtSECqPmiXVxHG1XaA",
     rooms: 3,                   // 2BR
     applicationPropertyId: "077b0ea4-a827-4307-916a-7f4cb2b156c3"
   },
@@ -263,6 +290,7 @@ const BROADLINE_UNITS = {
     name: "Atlas New York",
     unitLabel: "Unit 34B",
     ruPropertyId: "6442620",
+    icalId: "FgmOiha7vkU2n81Cpgu8eP",
     rooms: 3,                   // 2BR
     applicationPropertyId: "681301fd-d7a0-49c3-ba99-edd03f16eff3"
   },
@@ -270,6 +298,7 @@ const BROADLINE_UNITS = {
     name: "223 Mott Street",
     unitLabel: "Unit 4",
     ruPropertyId: "6066885",
+    icalId: "4k4FOSOv0CEhZbBfwyXqcS",
     rooms: 2,                    // 1BR
     applicationPropertyId: "5c6021c0-80db-4e8d-b6a2-f2fd8901dcd9"
   },
@@ -277,6 +306,7 @@ const BROADLINE_UNITS = {
     name: "223 Mott Street",
     unitLabel: "Unit 7",
     ruPropertyId: "6780697",
+    icalId: "FxozvMHyXQKLBV3JuDd0FP",
     rooms: 2,                    // 1BR
     applicationPropertyId: "21f1df93-08b3-4ebc-a285-2a184277cc0f"
   },
@@ -284,6 +314,7 @@ const BROADLINE_UNITS = {
     name: "15 Park Row",
     unitLabel: "Unit 8E",
     ruPropertyId: "6198979",
+    icalId: "GcebQJOxd0A3ocG1lJCIom",
     rooms: 2,                    // 1BR
     applicationPropertyId: "65339e39-9ba6-4add-a3c4-ba369bfaa1fa"
   },
@@ -291,6 +322,7 @@ const BROADLINE_UNITS = {
     name: "15 Park Row",
     unitLabel: "Unit 17G",
     ruPropertyId: "6240263",
+    icalId: "oo390yN6oSsRyuXmPKExJX",
     rooms: 1,                    // studio
     applicationPropertyId: "4c3e9377-42ad-482c-8ace-c5a6ff5933cc"
   },
@@ -298,6 +330,7 @@ const BROADLINE_UNITS = {
     name: "15 Park Row",
     unitLabel: "Unit 17F",
     ruPropertyId: "6278876",
+    icalId: "0SG3Qc80WMbEORX6moMfzW",
     rooms: 2,                    // 1BR
     applicationPropertyId: "aeb0385f-589c-4085-b328-bec433564e13"
   },
@@ -305,10 +338,9 @@ const BROADLINE_UNITS = {
     name: "15 Park Row",
     unitLabel: "Unit 5C",
     ruPropertyId: "6834092",
+    icalId: "yfE0GjZlC1VhsZ5dauvTjf",
     rooms: 2,                    // 1BR
-    applicationPropertyId: "cb69ad10-ca92-4671-bde5-6c8f941b8db0",
-    // Cancelled Airbnb stay that Rentals United still shows as confirmed.
-    ignoreFeed: [{ start: "2027-01-29", end: "2027-03-31" }]
+    applicationPropertyId: "cb69ad10-ca92-4671-bde5-6c8f941b8db0"
   },
   "park-row-6a": {
     name: "15 Park Row",
@@ -322,6 +354,7 @@ const BROADLINE_UNITS = {
     name: "15 Park Row",
     unitLabel: "Unit 14G",
     ruPropertyId: "6834227",
+    icalId: "Sr6vbCuoNCIzsXMgr0ed4e",
     rooms: 1,                    // studio
     applicationPropertyId: "54eaa5e3-de58-429c-9206-6134202a1cbc"
   },
@@ -329,6 +362,7 @@ const BROADLINE_UNITS = {
     name: "Monterey at Park",
     unitLabel: "Unit 7O",
     ruPropertyId: "6876305",
+    icalId: "K32DxoSik7TJcxBaVjZ1Bj",
     rooms: 1,                    // studio
     applicationPropertyId: "e0698c2c-b4f9-4a8e-b4bd-d90bd9cab5bd"
   },
@@ -336,15 +370,15 @@ const BROADLINE_UNITS = {
     name: "Monterey at Park",
     unitLabel: "Unit 11J",
     ruPropertyId: "6877864",
+    icalId: "HoEb4eOf2RQsbNkYpqSpOJ",
     rooms: 1,                    // studio
-    applicationPropertyId: "bfa8b33d-d05a-4bdc-8d72-e668d9986339",
-    // Airbnb HMQDFKCK4Q (Fred), booked 18 Dec via Andora; end = checkout day
-    blocked: [{ start: "2026-12-29", end: "2027-01-30" }]
+    applicationPropertyId: "bfa8b33d-d05a-4bdc-8d72-e668d9986339"
   },
   "park-ave-10a": {
     name: "Monterey at Park",
     unitLabel: "Unit 10A",
     ruPropertyId: "6922364",
+    icalId: "ry5jERrPOx0pGYEfzG4Clp",
     rooms: 1,                    // studio
     applicationPropertyId: "8c8b4115-4a52-4beb-9556-f11b5289c739"
   },
@@ -352,6 +386,7 @@ const BROADLINE_UNITS = {
     name: "Tribeca House",
     unitLabel: "Unit 1622",
     ruPropertyId: "6950063",
+    icalId: "HmNL95FpJgZEXfZAxGPB7T",
     rooms: 1,                    // studio
     applicationPropertyId: "3f1a6364-9646-466e-a82b-551d050d249a"
   },
@@ -359,6 +394,7 @@ const BROADLINE_UNITS = {
     name: "51 Spring Street",
     unitLabel: "Unit 6",
     ruPropertyId: "6951277",
+    icalId: "zHYCgdzV68NMxznj6W4QGV",
     rooms: 2,                    // 1BR
     applicationPropertyId: "2a48a86c-6188-499f-9924-602af4557136"
   },
@@ -366,15 +402,15 @@ const BROADLINE_UNITS = {
     name: "Hollingsworth",
     unitLabel: "Unit 518",
     ruPropertyId: "6954975",
+    icalId: "Wwo3MlIwiUXxGpQLLeyVWC",
     rooms: 2,                    // 1BR
-    applicationPropertyId: "024815d2-f81b-4932-a4d7-c69292b8239a",
-    // Airbnb HMQMSQ88R9 (Danny), booked 16 Dec via Andora; end = checkout day
-    blocked: [{ start: "2026-12-16", end: "2027-01-31" }]
+    applicationPropertyId: "024815d2-f81b-4932-a4d7-c69292b8239a"
   },
   "lawrence-2404": {
     name: "Lawrence Tower",
     unitLabel: "Unit 2404",
     ruPropertyId: "6339688",
+    icalId: "JOCDF9gDS4UsNo4QqwqRnK",
     rooms: 2,                    // 1BR
     applicationPropertyId: "f40489be-53d8-4714-b2d4-7d112ab2e21b"
   },
@@ -382,6 +418,7 @@ const BROADLINE_UNITS = {
     name: "Lawrence Tower",
     unitLabel: "Unit 2401",
     ruPropertyId: "5676646",
+    icalId: "a4YlwL7xMCMqq5DWaYF2wu",
     rooms: 2,                    // 1BR
     applicationPropertyId: "45b02598-f048-40ba-a62c-24411f0d9dc7"
   }

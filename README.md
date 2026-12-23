@@ -42,7 +42,7 @@ has been this.
 units-config.js        the unit registry — read by every page
 rates.js               reads published_rates from Supabase, does the maths
 booking.js             the booking widget, calendar, availability badges
-availability.js        Rentals United iCal fetch + parse
+availability.js        Andora iCal fetch + parse
 booking.css styles.css styling
 sitemap.xml            one <url> per page
 <slug>-git/            one photo folder per unit
@@ -63,7 +63,7 @@ a change to the shared chrome means editing 28 files. See §8.
 |---|---|
 | Listing copy, bed/bath, amenities | **Unit descriptions sheet** `12IEFbACFpFQs22CzeCG3VoRP0Z_a5K2Mh8EH8itqPsw` |
 | Nightly rates | Supabase `published_rates`, written by the Revenue Engine |
-| Availability | Rentals United iCal, fetched live in the browser |
+| Availability | Andora "Export-only" iCal links, fetched live in the browser (links: master sheet, Units tab, column H) |
 | Bookings, units, expenses | Supabase, via the Revenue Engine |
 | Applications | Separate Railway app (its own database) |
 
@@ -91,8 +91,9 @@ One entry per bookable unit. 22 entries today.
 "sheridan-10f": {
   name: "The Shenandoah",       // display only
   unitLabel: "Unit 10F",        // display only
-  ruPropertyId: "6494950",      // Rentals United ID. Also the key used to
-                                // look up published rates AND fetch the iCal
+  ruPropertyId: "6494950",      // Rentals United ID. Only the key used to
+                                // look up published rates
+  icalId: "2JaXe9OZdPtJKI76jYAFQa",  // Andora Export-only calendar link id
   rooms: 3,                     // bedrooms + 1 (living room counts; studio = 1)
                                 // drives the $2/room/night NYC unit fee
   applicationPropertyId: "5b93324f-…"   // null = falls back to inquiry form
@@ -249,10 +250,10 @@ returned 30 Waterside Plaza's 3-bed copy.
 Use `…/export?format=csv&gid=…` for anything you act on. Always check the
 returned Building/Unit matches what you asked for.
 
-### The availability page fans out to Rentals United
+### The availability page fans out to Andora
 
 `hydrateBadges()` fires **one cross-origin iCal fetch per unit**, in parallel,
-straight to `new.rentalsunited.com`. Today: 21 requests, ~430 ms median. Card
+straight to `api.rovetravel.com` (Andora). Today: 40 requests. Card
 sorting waits on all of them. At ~100 units this is the first thing to break —
 cache the busy ranges server-side before then.
 
