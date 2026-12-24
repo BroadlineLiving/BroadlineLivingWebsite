@@ -10,7 +10,7 @@
 <meta name="description" content="Furnished one-bedroom at The Monterey, 175 East 96th Street in Carnegie Hill. Central air, dishwasher, doorman, gym and lounge.">
 <meta property="og:title" content="Furnished 1 Bedroom in Carnegie Hill, Manhattan | The Monterey PHP | Broadline Living">
 <meta property="og:description" content="Furnished one-bedroom at The Monterey, 175 East 96th Street in Carnegie Hill. Central air, dishwasher, doorman, gym and lounge.">
-<meta property="og:image" content="https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-1.jpg">
+<meta property="og:image" content="https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-1.jpg?v=2">
 <meta property="og:url" content="https://broadlineliving.com/monterey-php.html">
 <link rel="canonical" href="https://broadlineliving.com/monterey-php.html">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Furnished 1 Bedroom in Carnegie Hill, Manhattan | The Monterey PHP | Broadline Living">
 <meta name="twitter:description" content="Furnished one-bedroom at The Monterey, 175 East 96th Street in Carnegie Hill. Central air, dishwasher, doorman, gym and lounge.">
-<meta name="twitter:image" content="https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-1.jpg">
+<meta name="twitter:image" content="https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-1.jpg?v=2">
 <title>Furnished 1 Bedroom in Carnegie Hill, Manhattan | The Monterey PHP | Broadline Living</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,7 @@
   .ptop .hood{color:var(--ink-soft);font-size:16px;margin-bottom:18px}
   .ptop .meta{display:flex;gap:24px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
   .ptop .meta span{padding:6px 14px;border:1px solid var(--line);border-radius:2px}
-  .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:8px;margin:30px 0 60px;border-radius:3px;overflow:hidden}
+  .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;aspect-ratio:2/1;grid-template-rows:1fr 1fr;gap:8px;margin:30px 0 60px;border-radius:3px;overflow:hidden}
   .gimg{background-size:cover;background-position:center;cursor:pointer;transition:transform .25s;background-color:var(--bg-2)}
   .gimg:hover{transform:scale(1.02)}
   .gimg.big{grid-row:span 2}
@@ -73,10 +73,10 @@
   .pin{background:var(--grad);width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 12px rgba(16,32,46,.3)}
   .lightbox{position:fixed;inset:0;background:rgba(10,14,22,.92);z-index:999;display:none;align-items:center;justify-content:center}
   .lightbox.open{display:flex}
-  .lightbox-frame{width:min(92vw,960px);aspect-ratio:4/3;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:4px}
+  .lightbox-frame{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:4px}
   .lightbox-frame .lb-blur{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) brightness(0.55) saturate(1.2);transform:scale(1.08);z-index:0}
-  .lightbox img{position:relative;z-index:1;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:2px;box-shadow:0 8px 32px rgba(0,0,0,.45)}
-  .lb-close,.lb-prev,.lb-next{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:24px;width:46px;height:46px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+  .lightbox img{position:relative;z-index:1;max-width:min(96vw,1100px);max-height:90vh;width:auto;height:auto;object-fit:contain;display:block;border-radius:2px;box-shadow:0 8px 32px rgba(0,0,0,.45)}
+  .lb-close,.lb-prev,.lb-next{position:absolute;z-index:4;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:24px;width:46px;height:46px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
   .lb-close:hover,.lb-prev:hover,.lb-next:hover{background:rgba(255,255,255,.2)}
   .lb-close{top:24px;right:24px}
   .lb-prev{left:24px;top:50%;transform:translateY(-50%)}
@@ -86,10 +86,9 @@
     .lb-prev{left:10px}
     .lb-next{right:10px}
     .lb-close{top:14px;right:14px}
-    .lightbox-frame{width:96vw}
   }
   @media(max-width:860px){
-    .gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px;gap:6px}
+    .gallery{grid-template-columns:1fr 1fr;aspect-ratio:4/7;grid-template-rows:3fr 2fr 2fr;gap:6px}
     .gimg.big{grid-column:span 2;grid-row:span 1}
     .pmain{grid-template-columns:1fr;gap:30px}
     .inquiry-card{position:relative;top:0}
@@ -99,7 +98,7 @@
 
   /* ── MOBILE INJECT ── */
 @media(max-width:900px){
-  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px;gap:6px}
+  .gallery{grid-template-columns:1fr 1fr;aspect-ratio:4/7;grid-template-rows:3fr 2fr 2fr;gap:6px}
   .gimg.big{grid-column:span 2;grid-row:span 1}
   .pmain{grid-template-columns:1fr;gap:30px}
   .inquiry-card{position:relative;top:0}
@@ -110,7 +109,7 @@
   .ptop{padding:10px 0 20px}
   .ptop h1{font-size:clamp(28px,8vw,42px)}
   .ptop .meta span{font-size:12px;padding:5px 12px}
-  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px 160px;gap:5px;margin:20px 0 36px}
+  .gallery{gap:5px;margin:20px 0 36px}
   .gallery-cta{margin:-24px 0 36px}
   .pdesc h2{font-size:clamp(22px,6vw,30px)}
   .pdesc p{font-size:15px}
@@ -131,12 +130,16 @@
   "description": "Furnished one-bedroom at The Monterey, 175 East 96th Street in Carnegie Hill. Central air, dishwasher, doorman, gym and lounge.",
   "url": "https://broadlineliving.com/monterey-php.html",
   "image": [
-    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-1.jpg",
-    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-2.jpg",
-    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-3.jpg",
-    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-4.jpg",
-    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-5.jpg",
-    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-6.jpg",
+    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-1.jpg?v=2",
+    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-2.jpg?v=2",
+    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-3.jpg?v=2",
+    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-4.jpg?v=2",
+    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-5.jpg?v=2",
+    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-6.jpg?v=2",
+    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-13.jpg",
+    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-14.jpg",
+    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-15.jpg",
+    "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-16.jpg",
     "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-7.jpg",
     "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-8.jpg",
     "https://broadlineliving.com/175-east-96th-street-php-git/monterey-php-9.jpg",
@@ -219,14 +222,25 @@
   </section>
 
   <section class="gallery">
-    <div class="gimg big" style="background-image:url('175-east-96th-street-php-git/monterey-php-1.jpg')" onclick="openLightbox(0)"></div>
-    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-2.jpg')" onclick="openLightbox(1)"></div>
-    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-3.jpg')" onclick="openLightbox(2)"></div>
-    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-4.jpg')" onclick="openLightbox(3)"></div>
-    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-5.jpg')" onclick="openLightbox(4)"></div>
+    <div class="gimg big" style="background-image:url('175-east-96th-street-php-git/monterey-php-1.jpg?v=2');background-position:center 76%" onclick="openLightbox(0)"></div>
+    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-2.jpg?v=2');background-position:center 80%" onclick="openLightbox(1)"></div>
+    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-3.jpg?v=2');background-position:center 67%" onclick="openLightbox(2)"></div>
+    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-4.jpg?v=2');background-position:center 45%" onclick="openLightbox(3)"></div>
+    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-5.jpg?v=2');background-position:center 53%" onclick="openLightbox(4)"></div>
+    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-6.jpg?v=2')" onclick="openLightbox(5)"></div>
+    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-13.jpg')" onclick="openLightbox(6)"></div>
+    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-14.jpg')" onclick="openLightbox(7)"></div>
+    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-15.jpg')" onclick="openLightbox(8)"></div>
+    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-16.jpg')" onclick="openLightbox(9)"></div>
+    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-7.jpg')" onclick="openLightbox(10)"></div>
+    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-8.jpg')" onclick="openLightbox(11)"></div>
+    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-9.jpg')" onclick="openLightbox(12)"></div>
+    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-10.jpg')" onclick="openLightbox(13)"></div>
+    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-11.jpg')" onclick="openLightbox(14)"></div>
+    <div class="gimg" style="background-image:url('175-east-96th-street-php-git/monterey-php-12.jpg')" onclick="openLightbox(15)"></div>
   </section>
 
-  <div class="gallery-cta"><button onclick="openLightbox(0)">View All 12 Photos</button></div>
+  <div class="gallery-cta"><button onclick="openLightbox(0)">View All 16 Photos</button></div>
 
   <section class="pmain">
     <div class="pdesc">
@@ -260,7 +274,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
-  const photos = ['175-east-96th-street-php-git/monterey-php-1.jpg','175-east-96th-street-php-git/monterey-php-2.jpg','175-east-96th-street-php-git/monterey-php-3.jpg','175-east-96th-street-php-git/monterey-php-4.jpg','175-east-96th-street-php-git/monterey-php-5.jpg','175-east-96th-street-php-git/monterey-php-6.jpg','175-east-96th-street-php-git/monterey-php-7.jpg','175-east-96th-street-php-git/monterey-php-8.jpg','175-east-96th-street-php-git/monterey-php-9.jpg','175-east-96th-street-php-git/monterey-php-10.jpg','175-east-96th-street-php-git/monterey-php-11.jpg','175-east-96th-street-php-git/monterey-php-12.jpg'];
+  const photos = ['175-east-96th-street-php-git/monterey-php-1.jpg?v=2','175-east-96th-street-php-git/monterey-php-2.jpg?v=2','175-east-96th-street-php-git/monterey-php-3.jpg?v=2','175-east-96th-street-php-git/monterey-php-4.jpg?v=2','175-east-96th-street-php-git/monterey-php-5.jpg?v=2','175-east-96th-street-php-git/monterey-php-6.jpg?v=2','175-east-96th-street-php-git/monterey-php-13.jpg','175-east-96th-street-php-git/monterey-php-14.jpg','175-east-96th-street-php-git/monterey-php-15.jpg','175-east-96th-street-php-git/monterey-php-16.jpg','175-east-96th-street-php-git/monterey-php-7.jpg','175-east-96th-street-php-git/monterey-php-8.jpg','175-east-96th-street-php-git/monterey-php-9.jpg','175-east-96th-street-php-git/monterey-php-10.jpg','175-east-96th-street-php-git/monterey-php-11.jpg','175-east-96th-street-php-git/monterey-php-12.jpg'];
   let currentPhoto = 0;
   function openLightbox(i) {
     currentPhoto = i;
