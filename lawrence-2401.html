@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; script-src 'self' https://unpkg.com/leaflet@1.9.4/dist/leaflet.js 'sha256-pi9y98iElzaC02uwxNpaWcgGt9czjrAirwu/BuqLp+A=' 'sha256-b99Msxby1Rupe9GaXicRhOhd0FAYVfzqRRMGZaCUG+A='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://services.arcgisonline.com https://unpkg.com; connect-src 'self' https://api.rovetravel.com https://gtjlnuoqwnjxramexnmn.supabase.co https://formspree.io; form-action https://formspree.io; upgrade-insecure-requests">
 <meta charset="UTF-8">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
@@ -22,7 +24,7 @@
 <title>Furnished 1 Bedroom in Downtown Brooklyn | Lawrence Tower 2401 | Broadline Living</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Jost:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="booking.css">
@@ -197,16 +199,17 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="living.css?v=bl3012">
 </head>
-<body>
-<header><div class="wrap nav"><a href="index.html" class="logo"><svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0d0"/><stop offset="0.5" stop-color="#34c8d6"/><stop offset="1" stop-color="#7b6cf0"/></linearGradient></defs><path d="M8 8 H40 V40 H26" stroke="url(#bg)" stroke-width="1.6" fill="none"/><path d="M8 8 V40" stroke="url(#bg)" stroke-width="1.6" fill="none"/><text x="24" y="30" text-anchor="middle" font-family="Jost,sans-serif" font-size="17" font-weight="500" fill="url(#bg)">B</text></svg><span class="name"><span class="b">BROADLINE</span><span class="l">LIVING</span></span></a><nav><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="availability.html" class="active">View Availability</a></li><li><a href="landlords.html">For Landlords</a></li><li><a href="contact.html">Contact Us</a></li></ul></nav><a href="availability.html" class="nav-cta">View Availability</a><button class="burger" id="burger" aria-label="Menu" onclick="toggleMenu()"><svg id="burger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div></header>
+<body class="apt">
+<header><div class="wrap nav"><a href="index.html" class="logo"><svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0d0"/><stop offset="0.5" stop-color="#34c8d6"/><stop offset="1" stop-color="#7b6cf0"/></linearGradient></defs><path d="M8 8 H40 V40 H26" stroke="url(#bg)" stroke-width="1.6" fill="none"/><path d="M8 8 V40" stroke="url(#bg)" stroke-width="1.6" fill="none"/><text x="24" y="30" text-anchor="middle" font-family="Jost,sans-serif" font-size="17" font-weight="500" fill="url(#bg)">B</text></svg><span class="name"><span class="b">BROADLINE</span><span class="l">LIVING</span></span></a><nav><ul><li><a href="availability.html">Apartments</a></li><li><a href="about.html">About us</a></li><li><a href="landlords.html">For landlords</a></li><li><a href="contact.html">Contact</a></li></ul></nav><a href="availability.html" class="nav-cta">View availability <svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button class="burger" id="burger" aria-label="Menu" data-action="menu"><svg id="burger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div></header>
 <div class="mobile-menu" id="mobile-menu">
   <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="availability.html" class="active">View Availability</a></li><li><a href="landlords.html">For Landlords</a></li><li><a href="contact.html">Contact Us</a></li></ul>
-  <a href="availability.html" class="m-cta">View Availability</a>
+  <a href="availability.html" class="m-cta">Explore current availability</a>
 </div>
 
 <div class="wrap">
-  <div class="crumb"><a href="availability.html">&larr; View All Availability</a></div>
+  <div class="crumb"><a href="availability.html">&larr; All apartments</a></div>
 
   <section class="ptop">
     <h1>Lawrence Tower</h1>
@@ -215,23 +218,21 @@
     <div class="meta"><span>1 Bed</span><span>1 Bath</span><span>Fully Furnished</span></div>
   </section>
 
-  <section class="gallery">
-    <div class="gimg big" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-1.jpg')" onclick="openLightbox(0)"></div>
-      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-2.jpg')" onclick="openLightbox(1)"></div>
-      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-3.jpg')" onclick="openLightbox(2)"></div>
-      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-4.jpg')" onclick="openLightbox(3)"></div>
-      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-5.jpg')" onclick="openLightbox(4)"></div>
-      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-6.jpg')" onclick="openLightbox(5)"></div>
-      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-7.jpg')" onclick="openLightbox(6)"></div>
-      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-8.jpg')" onclick="openLightbox(7)"></div>
-      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-9.jpg')" onclick="openLightbox(8)"></div>
-      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-10.jpg')" onclick="openLightbox(9)"></div>
-      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-11.jpg')" onclick="openLightbox(10)"></div>
+  <section class="pmain"><div class="album"><section class="gallery">
+    <div class="gimg big" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-1.jpg')" data-photo="0"></div>
+      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-2.jpg')" data-photo="1"></div>
+      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-3.jpg')" data-photo="2"></div>
+      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-4.jpg')" data-photo="3"></div>
+      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-5.jpg')" data-photo="4"></div>
+      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-6.jpg')" data-photo="5"></div>
+      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-7.jpg')" data-photo="6"></div>
+      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-8.jpg')" data-photo="7"></div>
+      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-9.jpg')" data-photo="8"></div>
+      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-10.jpg')" data-photo="9"></div>
+      <div class="gimg" style="background-image:url('150-lawrence-street-2401-git/lawrence-2401-11.jpg')" data-photo="10"></div>
   </section>
 
-  <div class="gallery-cta"><button onclick="openLightbox(0)">View All 11 Photos</button></div>
-
-  <section class="pmain">
+  <div class="gallery-cta"><button data-photo="0">View All 11 Photos</button></div></div>
     <div class="pdesc">
       <h2>About this home</h2>
       <p>Experience elevated Downtown Brooklyn living at Lawrence Tower, a striking new high-rise near MetroTech. Bright, modern residences feature oversized windows, sleek kitchens, and upscale finishes. Enjoy a rooftop terrace, landscaped outdoor spaces, fitness center, resident lounge, co-working areas, bike storage, package room, and virtual doorman, all just moments from major subway lines, dining, shopping, and culture.</p>
@@ -253,11 +254,11 @@
   </section>
 </div>
 
-<div class="lightbox" id="lightbox" onclick="if(event.target.id==='lightbox')closeLightbox()">
-  <button class="lb-close" onclick="closeLightbox()">&times;</button>
-  <button class="lb-prev" onclick="prevPhoto()">&#8249;</button>
+<div class="lightbox" id="lightbox" data-action="backdrop">
+  <button class="lb-close" data-action="close">&times;</button>
+  <button class="lb-prev" data-action="prev">&#8249;</button>
   <div class="lightbox-frame"><div class="lb-blur" id="lb-blur"></div><img id="lb-img" src="" alt=""></div>
-  <button class="lb-next" onclick="nextPhoto()">&#8250;</button>
+  <button class="lb-next" data-action="next">&#8250;</button>
 </div>
 
 <footer><div class="wrap"><div class="foot-grid"><div><a href="index.html" class="logo"><svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0d0"/><stop offset="0.5" stop-color="#34c8d6"/><stop offset="1" stop-color="#7b6cf0"/></linearGradient></defs><path d="M8 8 H40 V40 H26" stroke="url(#bf)" stroke-width="1.6" fill="none"/><path d="M8 8 V40" stroke="url(#bf)" stroke-width="1.6" fill="none"/><text x="24" y="30" text-anchor="middle" font-family="Jost,sans-serif" font-size="17" font-weight="500" fill="url(#bf)">B</text></svg><span class="name"><span class="b">BROADLINE</span><span class="l">LIVING</span></span></a><p class="foot-blurb">Furnished, fully-managed rentals in the city's best neighborhoods. Move-in ready living, handled end to end.</p></div><div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="landlords.html">Submit Property</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4>Furnished Rentals</h4><ul><li><a href="furnished-apartments-manhattan.html">Manhattan</a></li><li><a href="furnished-apartments-brooklyn.html">Brooklyn</a></li><li><a href="furnished-studios-nyc.html">Studios</a></li><li><a href="furnished-1-bedroom-nyc.html">1 Bedroom</a></li><li><a href="furnished-2-bedroom-nyc.html">2 Bedroom</a></li><li><a href="furnished-3-bedroom-nyc.html">3+ Bedroom</a></li></ul></div><div><h4>Contact Info</h4><ul><li><a href="mailto:Info@broadlineliving.com">Info@broadlineliving.com</a></li><li><a href="tel:+19148268575">+1 (914) 826-8575</a></li><li>134 W 29th St, NY 10001</li></ul></div></div><div class="foot-bottom">Copyright &copy; 2026, Broadline Living. All Rights Reserved. &nbsp;&middot;&nbsp; <a href="privacy-policy.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="terms-of-service.html">Terms of Service</a></div></div></footer>
@@ -350,10 +351,11 @@ window.addEventListener('pageshow',function(e){
   if(e.persisted && menuIsOpen()) setMenu(false);
 });
 </script>
-<script src="units-config.js"></script>
+<script src="units-config.js?v=bl3012"></script>
 <script src="rates.js"></script>
-<script src="availability.js"></script>
-<script src="booking.js"></script>
+<script src="availability.js?v=bl3012"></script>
+<script src="booking.js?v=bl3012"></script>
 <script src="photo-logo.js"></script>
+<script src="living.js?v=bl3012"></script>
 </body>
 </html>

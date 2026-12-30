@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; script-src 'self' https://unpkg.com/leaflet@1.9.4/dist/leaflet.js 'sha256-b99Msxby1Rupe9GaXicRhOhd0FAYVfzqRRMGZaCUG+A='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://services.arcgisonline.com https://unpkg.com; connect-src 'self' https://api.rovetravel.com https://gtjlnuoqwnjxramexnmn.supabase.co https://formspree.io; form-action https://formspree.io; upgrade-insecure-requests">
 <meta charset="UTF-8">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
@@ -28,7 +30,7 @@
 <title>For Landlords | Broadline Living</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Jost:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
   .intro{padding:30px 0 80px}
@@ -105,16 +107,17 @@
   .fgrid{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="living.css?v=bl3012">
 </head>
-<body>
-<header><div class="wrap nav"><a href="index.html" class="logo"><svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0d0"/><stop offset="0.5" stop-color="#34c8d6"/><stop offset="1" stop-color="#7b6cf0"/></linearGradient></defs><path d="M8 8 H40 V40 H26" stroke="url(#bg)" stroke-width="1.6" fill="none"/><path d="M8 8 V40" stroke="url(#bg)" stroke-width="1.6" fill="none"/><text x="24" y="30" text-anchor="middle" font-family="Jost,sans-serif" font-size="17" font-weight="500" fill="url(#bg)">B</text></svg><span class="name"><span class="b">BROADLINE</span><span class="l">LIVING</span></span></a><nav><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="availability.html">View Availability</a></li><li><a href="landlords.html" class="active">For Landlords</a></li><li><a href="contact.html">Contact Us</a></li></ul></nav><a href="#listing" class="nav-cta">List Property</a><button class="burger" id="burger" aria-label="Menu" onclick="toggleMenu()"><svg id="burger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div></header>
+<body class="landlords">
+<header><div class="wrap nav"><a href="index.html" class="logo"><svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0d0"/><stop offset="0.5" stop-color="#34c8d6"/><stop offset="1" stop-color="#7b6cf0"/></linearGradient></defs><path d="M8 8 H40 V40 H26" stroke="url(#bg)" stroke-width="1.6" fill="none"/><path d="M8 8 V40" stroke="url(#bg)" stroke-width="1.6" fill="none"/><text x="24" y="30" text-anchor="middle" font-family="Jost,sans-serif" font-size="17" font-weight="500" fill="url(#bg)">B</text></svg><span class="name"><span class="b">BROADLINE</span><span class="l">LIVING</span></span></a><nav><ul><li><a href="availability.html">Apartments</a></li><li><a href="about.html">About us</a></li><li><a href="landlords.html" class="active" aria-current="page">For landlords</a></li><li><a href="contact.html">Contact</a></li></ul></nav><a href="#listing" class="nav-cta">List Property</a><button class="burger" id="burger" aria-label="Menu" data-action="menu"><svg id="burger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div></header>
 <div class="mobile-menu" id="mobile-menu">
   <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="availability.html">View Availability</a></li><li><a href="landlords.html" class="active">For Landlords</a></li><li><a href="contact.html">Contact Us</a></li></ul>
-  <a href="availability.html" class="m-cta">View Availability</a>
+  <a href="availability.html" class="m-cta">Explore current availability</a>
 </div>
 <section class="page-hero wrap">
   <p class="eyebrow">Landlords</p>
-  <h1>Your Property Starts Here</h1>
+  <h1>Partner with <em>Broadline.</em></h1>
   <p>Partner with us and earn a guaranteed fixed monthly rent. We are a long-term, reliable tenant for your property: we sign the lease, manage the day-to-day, and pay you the same amount every month.</p>
   <a href="#listing" class="btn btn-primary">List Your Property</a>
 </section>
@@ -220,5 +223,6 @@ window.addEventListener('pageshow',function(e){
   if(e.persisted && menuIsOpen()) setMenu(false);
 });
 </script>
+<script src="living.js?v=bl3012"></script>
 </body>
 </html>

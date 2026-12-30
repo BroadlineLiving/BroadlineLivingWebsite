@@ -121,6 +121,15 @@
       if (self.earliest && self.earliest > todayMid()) {
         self.viewMonth = new Date(self.earliest.getFullYear(), self.earliest.getMonth(), 1);
       }
+      var chosen = new URLSearchParams(location.search).get('move');
+      if (chosen && /^\d{4}-\d\d-\d\d$/.test(chosen) && !self.inquiryOnlyReason()) {
+        var date = window.BroadlineRates.parseDate(chosen);
+        if (date && self.canBeMoveIn(date)) {
+          self.viewMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+          self.onDayClick(date);
+          return;
+        }
+      }
       self.render();
     });
   };
@@ -923,7 +932,7 @@
       '&quoted_monthly=' + encodeURIComponent(this.payPlan === 'monthly' ? q.payMonthly.monthlyRate : q.monthlyRate) +
       '&pay_plan=' + encodeURIComponent(this.payPlan);
 
-    window.open(url, '_blank', 'noopener');
+    if (new URL(url).origin === 'https://rental-application-app-production.up.railway.app') window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   BookingWidget.prototype.showApplyForm = function () {
@@ -1105,7 +1114,7 @@
       return av - bv;
     });
     // Re-appending an existing node moves it; no clone, so listeners survive.
-    cards.forEach(function (c) { grid.appendChild(c); });
+    cards.forEach(function (c,i) { if(grid.children[i]!==c) grid.insertBefore(c,grid.children[i]||null); });
   }
 
   /* What the badge hydration learned about each card, kept so the date search
@@ -1115,53 +1124,50 @@
        tier      TIER_* when there is no usable calendar at all */
   var CARD_AVAIL = new Map();
 
-  function hydrateBadges() {
-    var badges = Array.prototype.slice.call(document.querySelectorAll('[data-avail-badge]'));
-    var ranks = new Map();
-    CARD_AVAIL.clear();
-
-    var jobs = badges.map(function (badge) {
-      var key = badge.dataset.availBadge;
-      var card = badge.closest ? badge.closest('.pcard') : null;
-      var u = window.BROADLINE_UNITS[key];
-      if (!u) { badge.style.display = 'none'; return Promise.resolve(); }
-      badge.className = 'avail-badge loading';
-      badge.innerHTML = '<span class="dot"></span>Checking…';
-      /* A direct let has no iCal feed to check. Its opening date and any
-         hand-entered blocks are the whole picture, and they resolve without a
-         request — so the badge is as real as any other, it just isn't live. */
-      var ranges$ = u.directLet
-        ? Promise.resolve(window.BroadlineAvailability.directBusyRanges(u.directLet))
-        : window.BroadlineAvailability.fetchBusyRanges(u.icalId, u.blocked);
-      return ranges$.then(function (ranges) {
-        // null = the feed failed. Don't claim "fully booked" off a network
-        // error; hide the badge and let the card sort with the undated ones.
-        if (ranges === null) {
-          badge.style.display = 'none';
-          if (card) { ranks.set(card, TIER_NO_CALENDAR); CARD_AVAIL.set(card, { tier: TIER_NO_CALENDAR }); }
-          return;
+  var refreshing=null, refreshed=0;
+  function hydrateBadges(){
+    if(refreshing)return refreshing;
+    var grid=document.getElementById('listings');
+    if(!grid)return Promise.resolve();
+    var api=window.BroadlineAvailability;
+    refreshing=api.loadCurrent().then(function(){
+      var picks=api.selectedHomes();
+      CARD_AVAIL.clear();
+      grid.querySelectorAll('.pcard').forEach(function(card){
+        var badge=card.querySelector('[data-avail-badge]');
+        if(!badge)return;
+        var key=badge.dataset.availBadge;
+        var unit=window.BROADLINE_UNITS[key];
+        var ranges=unit&&!unit.inquiryOnly ? api.currentRanges(key) : null;
+        var earliest=ranges!==null ? api.earliestAvailable(ranges,MIN_NIGHTS) : null;
+        badge.style.display=ranges===null?'none':'';
+        var promoted=!!earliest && picks.includes(key);
+        card.classList.toggle('promoted',promoted);
+        if(grid.hasAttribute('data-highlights')){
+          card.hidden=!promoted;
+          if(promoted){
+            var photo=card.querySelector('.ph');
+            photo.style.backgroundImage='url("'+photo.dataset.bg+'")';
+          }
         }
-        var e = window.BroadlineAvailability.earliestAvailable(ranges, MIN_NIGHTS);
-        if (!e) {
-          badge.className = 'avail-badge';
-          badge.innerHTML = '<span class="dot"></span>Fully booked';
-          if (card) { ranks.set(card, TIER_FULLY_BOOKED); CARD_AVAIL.set(card, { tier: TIER_FULLY_BOOKED, ranges: ranges }); }
-          return;
-        }
-        if (card) CARD_AVAIL.set(card, { earliest: e, ranges: ranges });
-        paintBadge(badge, e);
-        if (card) ranks.set(card, e.getTime());
+        if(earliest)CARD_AVAIL.set(card,{earliest:earliest,ranges:ranges,pick:promoted?picks.indexOf(key):null});
+        else CARD_AVAIL.set(card,{tier:ranges===null?TIER_NO_CALENDAR:TIER_FULLY_BOOKED});
       });
-    });
-
-    Promise.all(jobs).then(function () {
-      sortCardsByAvailability(ranks);
-      /* Dates may already be filled in — a guest who set them, then changed a
-         neighbourhood filter, or came back to a page the browser restored. */
-      if (DATE_SEARCH.moveIn) applyDateSearch();
-    });
+      applyDateSearch();
+      var status=document.getElementById('selection-status');
+      if(status)status.hidden=!!grid.querySelector('.promoted');
+      refreshed=Date.now();
+    }).finally(function(){refreshing=null});
+    return refreshing;
   }
-
+  function updateIfDue(){
+    if(!document.hidden && Date.now()-refreshed>295000)hydrateBadges();
+  }
+  if(document.getElementById('listings')){
+    setInterval(updateIfDue,300000);
+    document.addEventListener('visibilitychange',updateIfDue);
+    window.addEventListener('pageshow',updateIfDue);
+  }
   /* The badge with no dates in play: just when the home opens. */
   function paintBadge(badge, e) {
     if (e <= todayMid()) {
@@ -1224,7 +1230,7 @@
       }
 
       if (!moveIn) {
-        ranks.set(card, info.tier ? info.tier : info.earliest.getTime());
+        ranks.set(card, info.tier ? info.tier : info.pick!=null ? info.pick : info.earliest.getTime());
         return;
       }
       if (info.tier || !info.earliest) { ranks.set(card, FIT_NONE); return; }

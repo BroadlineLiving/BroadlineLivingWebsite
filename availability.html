@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; script-src 'self' https://unpkg.com/leaflet@1.9.4/dist/leaflet.js 'sha256-m3bM6UrUuhNhc6WT8/brkXan+rR4PFuSfA4Ff6y8F+0=' 'sha256-b99Msxby1Rupe9GaXicRhOhd0FAYVfzqRRMGZaCUG+A=' 'sha256-CgeN9lDBkRgZYKHW7uZL9ri3E3XcA0XGm1vE2QXkA2Y=' 'sha256-sEsC1eoOr69tHO7YNeaDiQGnaWO+Ky8HT44zZcjjH20='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://services.arcgisonline.com https://unpkg.com; connect-src 'self' https://api.rovetravel.com https://gtjlnuoqwnjxramexnmn.supabase.co https://formspree.io; form-action https://formspree.io; upgrade-insecure-requests">
 <meta charset="UTF-8">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
@@ -28,7 +30,7 @@
 <title>Furnished Apartments for Rent in NYC | Availability | Broadline Living</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Jost:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="booking.css">
@@ -148,24 +150,23 @@
   .ph-dots span.on{background:#fff;transform:scale(1.2)}
   @media(hover:none){.ph-btn{display:none}}
 </style>
+<link rel="stylesheet" href="living.css?v=bl3012">
 </head>
-<body>
-<header><div class="wrap nav"><a href="index.html" class="logo"><svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0d0"/><stop offset="0.5" stop-color="#34c8d6"/><stop offset="1" stop-color="#7b6cf0"/></linearGradient></defs><path d="M8 8 H40 V40 H26" stroke="url(#bg)" stroke-width="1.6" fill="none"/><path d="M8 8 V40" stroke="url(#bg)" stroke-width="1.6" fill="none"/><text x="24" y="30" text-anchor="middle" font-family="Jost,sans-serif" font-size="17" font-weight="500" fill="url(#bg)">B</text></svg><span class="name"><span class="b">BROADLINE</span><span class="l">LIVING</span></span></a><nav><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="availability.html" class="active">View Availability</a></li><li><a href="landlords.html">For Landlords</a></li><li><a href="contact.html">Contact Us</a></li></ul></nav><a href="availability.html" class="nav-cta">View Availability</a><button class="burger" id="burger" aria-label="Menu" onclick="toggleMenu()"><svg id="burger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div></header>
+<body class="availability">
+<header><div class="wrap nav"><a href="availability.html" class="logo"><svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0d0"/><stop offset="0.5" stop-color="#34c8d6"/><stop offset="1" stop-color="#7b6cf0"/></linearGradient></defs><path d="M8 8 H40 V40 H26" stroke="url(#bg)" stroke-width="1.6" fill="none"/><path d="M8 8 V40" stroke="url(#bg)" stroke-width="1.6" fill="none"/><text x="24" y="30" text-anchor="middle" font-family="Jost,sans-serif" font-size="17" font-weight="500" fill="url(#bg)">B</text></svg><span class="name"><span class="b">BROADLINE</span><span class="l">LIVING</span></span></a><nav><ul><li><a href="availability.html" class="active" aria-current="page">Apartments</a></li><li><a href="about.html">About us</a></li><li><a href="landlords.html">For landlords</a></li><li><a href="contact.html">Contact</a></li></ul></nav><a href="#homes" class="nav-cta">Explore current availability <svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button class="burger" id="burger" aria-label="Menu" data-action="menu"><svg id="burger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div></header>
 <div class="mobile-menu" id="mobile-menu">
-  <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="availability.html" class="active">View Availability</a></li><li><a href="landlords.html">For Landlords</a></li><li><a href="contact.html">Contact Us</a></li></ul>
-  <a href="availability.html" class="m-cta">View Availability</a>
+  <ul><li><a href="about.html">About</a></li><li><a href="availability.html" class="active">View Availability</a></li><li><a href="landlords.html">For Landlords</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+  <a href="#homes" class="m-cta">Explore current availability</a>
 </div>
 
-<section class="page-hero wrap">
-  <p class="eyebrow">Our Homes &middot; New York City</p>
-  <h1>Furnished Apartments for Rent</h1>
-  <p>Browse our furnished, move-in-ready apartments across New York City's leading neighborhoods.</p>
-</section>
+<section class="first-view" style="background-image:linear-gradient(90deg,#071922ad,#12232b10 95%),url('150-lawrence-street-2404-git/lawrence-2404-1.jpg')"><div class="wrap">
+<p class="eyebrow">Furnished apartments · 30+ nights</p><h1>At home in <em>New York.</em></h1>
+</div></section>
 
-<div class="wrap">
+<div class="wrap unified"><div class="toolbar">
   <div class="filters">
-    <select id="filter-hood"><option value="">All Neighborhoods</option><option>Murray Hill</option><option>Soho</option><option>Kips Bay</option><option>Morningside Heights</option><option>Clinton Hill</option><option>Crown Heights</option><option>Downtown Brooklyn</option><option>Nolita</option><option>Midtown South</option><option>West Village</option><option>Lower East Side</option><option>Battery Park City</option><option>Lenox Hill</option><option>Carnegie Hill</option><option>Financial District</option><option>Tribeca</option></select>
-    <select id="filter-beds"><option value="">All Bedrooms</option><option value="Studio">Studio</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    <select id="filter-hood" aria-label="Neighborhood"><option value="">All neighborhoods</option><option>Murray Hill</option><option>Soho</option><option>Kips Bay</option><option>Morningside Heights</option><option>Clinton Hill</option><option>Crown Heights</option><option>Downtown Brooklyn</option><option>Nolita</option><option>Midtown South</option><option>West Village</option><option>Lower East Side</option><option>Battery Park City</option><option>Lenox Hill</option><option>Carnegie Hill</option><option>Financial District</option><option>Tribeca</option></select>
+    <select id="filter-beds" aria-label="Bedrooms"><option value="">All bedrooms</option><option value="Studio">Studio</option><option value="1">1 bedroom</option><option value="2">2 bedrooms</option><option value="3">3 bedrooms</option><option value="4">4 bedrooms</option></select>
   </div>
   <div class="date-search">
     <div class="ds-picker">
@@ -188,7 +189,7 @@
   </div>
 </div>
 
-<section class="wrap results">
+</div><div class="wrap viewbar" id="homes"><div class="current"><h2>Current availability</h2><span id="tally" aria-live="polite"></span> <button id="resetall" hidden>Clear filters</button></div><button id="mapmode" aria-pressed="false"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span>Show map</span></button></div><section class="wrap results">
   <div class="listings" id="listings">
     <div class="pcard" data-id="p14" data-bld="b-aurora" data-hood="Murray Hill" data-beds="Studio"><a class="pcard-a" href="aurora-2301.html"><div class="img" data-bg="the-aurora-2301-git/aurora-2301-1-card.jpg"></div><div class="body"><div><div class="name">The Aurora</div><div class="unit">Unit 2301</div><div class="hood">Murray Hill, Manhattan</div></div><div><div class="meta"><span>Studio</span><span>1 Bath</span></div><div class="row"><span></span><span class="lnk">View home &#8594;</span></div></div></div></a><div class="pcard-foot"><span class="avail-badge" data-avail-badge="aurora-2301"></span><a class="pcard-book" href="aurora-2301.html">Check dates &amp; price</a></div></div>
 
@@ -256,7 +257,7 @@
   <div class="map-col"><div id="map"></div></div>
 </section>
 
-<footer><div class="wrap"><div class="foot-grid"><div><a href="index.html" class="logo"><svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0d0"/><stop offset="0.5" stop-color="#34c8d6"/><stop offset="1" stop-color="#7b6cf0"/></linearGradient></defs><path d="M8 8 H40 V40 H26" stroke="url(#bf)" stroke-width="1.6" fill="none"/><path d="M8 8 V40" stroke="url(#bf)" stroke-width="1.6" fill="none"/><text x="24" y="30" text-anchor="middle" font-family="Jost,sans-serif" font-size="17" font-weight="500" fill="url(#bf)">B</text></svg><span class="name"><span class="b">BROADLINE</span><span class="l">LIVING</span></span></a><p class="foot-blurb">Furnished, fully-managed rentals in the city's best neighborhoods. Move-in ready living, handled end to end.</p></div><div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="landlords.html">Submit Property</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4>Furnished Rentals</h4><ul><li><a href="furnished-apartments-manhattan.html">Manhattan</a></li><li><a href="furnished-apartments-brooklyn.html">Brooklyn</a></li><li><a href="furnished-studios-nyc.html">Studios</a></li><li><a href="furnished-1-bedroom-nyc.html">1 Bedroom</a></li><li><a href="furnished-2-bedroom-nyc.html">2 Bedroom</a></li><li><a href="furnished-3-bedroom-nyc.html">3+ Bedroom</a></li></ul></div><div><h4>Contact Info</h4><ul><li><a href="mailto:Info@broadlineliving.com">Info@broadlineliving.com</a></li><li><a href="tel:+19148268575">+1 (914) 826-8575</a></li><li>134 W 29th St, NY 10001</li></ul></div></div><div class="foot-bottom">Copyright &copy; 2026, Broadline Living. All Rights Reserved. &nbsp;&middot;&nbsp; <a href="privacy-policy.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="terms-of-service.html">Terms of Service</a></div></div></footer>
+<footer><div class="wrap"><div class="foot-grid"><div><a href="availability.html" class="logo"><svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0d0"/><stop offset="0.5" stop-color="#34c8d6"/><stop offset="1" stop-color="#7b6cf0"/></linearGradient></defs><path d="M8 8 H40 V40 H26" stroke="url(#bf)" stroke-width="1.6" fill="none"/><path d="M8 8 V40" stroke="url(#bf)" stroke-width="1.6" fill="none"/><text x="24" y="30" text-anchor="middle" font-family="Jost,sans-serif" font-size="17" font-weight="500" fill="url(#bf)">B</text></svg><span class="name"><span class="b">BROADLINE</span><span class="l">LIVING</span></span></a><p class="foot-blurb">Furnished, fully-managed rentals in the city's best neighborhoods. Move-in ready living, handled end to end.</p></div><div><h4>Quick Links</h4><ul><li><a href="about.html">About Us</a></li><li><a href="landlords.html">Submit Property</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4>Furnished Rentals</h4><ul><li><a href="furnished-apartments-manhattan.html">Manhattan</a></li><li><a href="furnished-apartments-brooklyn.html">Brooklyn</a></li><li><a href="furnished-studios-nyc.html">Studios</a></li><li><a href="furnished-1-bedroom-nyc.html">1 Bedroom</a></li><li><a href="furnished-2-bedroom-nyc.html">2 Bedroom</a></li><li><a href="furnished-3-bedroom-nyc.html">3+ Bedroom</a></li></ul></div><div><h4>Contact Info</h4><ul><li><a href="mailto:Info@broadlineliving.com">Info@broadlineliving.com</a></li><li><a href="tel:+19148268575">+1 (914) 826-8575</a></li><li>134 W 29th St, NY 10001</li></ul></div></div><div class="foot-bottom">Copyright &copy; 2026, Broadline Living. All Rights Reserved. &nbsp;&middot;&nbsp; <a href="privacy-policy.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="terms-of-service.html">Terms of Service</a></div></div></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
@@ -755,10 +756,11 @@ window.addEventListener('pageshow',function(e){
   });
 })();
 </script>
-<script src="units-config.js"></script>
+<script src="units-config.js?v=bl3012"></script>
 <script src="rates.js"></script>
-<script src="availability.js"></script>
-<script src="booking.js"></script>
+<script src="availability.js?v=bl3012"></script>
+<script src="booking.js?v=bl3012"></script>
 <script src="photo-logo.js"></script>
+<script src="living.js?v=bl3012"></script>
 </body>
 </html>

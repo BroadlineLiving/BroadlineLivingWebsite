@@ -58,8 +58,8 @@ function firstMoveInDay(now = new Date()) {
   return d;
 }
 
-/* Fetches and parses a unit's live busy ranges. Returns [] on any
-   fetch failure so a feed hiccup shows "fully open" rather than
+/* Fetches and parses a unit's live busy ranges. Returns null on any
+   fetch failure so a feed hiccup does not show a home as open or risk
    crashing the calendar — caller should still treat that cautiously.
 
    `extraBlocked` is the unit's hand-entered `blocked` list from units-config,
@@ -67,14 +67,17 @@ function firstMoveInDay(now = new Date()) {
 async function fetchBusyRanges(icalId, extraBlocked) {
   if (!icalId) return null; // no calendar yet: unknown, not open
   try {
-    const res = await fetch(icalUrlFor(icalId));
+    const res = await fetch(icalUrlFor(icalId),{signal:AbortSignal.timeout(16000),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
     if (!res.ok) throw new Error('iCal fetch failed: ' + res.status);
     const text = await res.text();
+    if(!text.includes('BEGIN:VCALENDAR') || !text.includes('END:VCALENDAR'))return null;
+    const events=parseICalBusyRanges(text);
+    if(events.length!==text.split('BEGIN:VEVENT').length-1 || events.some(b=>b.start>=b.end))return null;
     const manual = (extraBlocked || []).filter(b => b && b.start && b.end)
       .map(b => ({ start: b.start, end: b.end }));
-    return parseICalBusyRanges(text).concat(manual);
+    return events.concat(manual);
   } catch (err) {
-    console.error('Availability fetch failed for', icalId, err);
+    console.warn('Availability temporarily unavailable');
     return null; // null = unknown/failed, distinct from [] = confirmed open
   }
 }
@@ -129,9 +132,60 @@ function earliestAvailable(busyRanges, minNights = 30) {
   return null; // nothing open in the scan window
 }
 
+'use strict'
+function calendarSnapshot(entries, now = new Date()){
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(now).map(p=>[p.type,p.value]))
+  const day=86400000
+  const today=Date.UTC(+parts.year,+parts.month-1,+parts.day)
+  const first=today+(+parts.hour>=15?day:0)
+  const iso=ms=>new Date(ms).toISOString().slice(0,10)
+  const valid=s=>typeof s==='string' && /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) && iso(Date.parse(s))===s
+  const picks=[],units=Object.create(null)
+  for(const {key,ranges,inquiryOnly} of entries){
+    if(inquiryOnly || !/^[a-z0-9-]+$/.test(key) || !Array.isArray(ranges) || Object.hasOwn(units,key))continue
+    if(!ranges.every(b=>b&&valid(b.start)&&valid(b.end)&&b.end>b.start))continue
+    const merged=[]
+    for(const b of [...ranges].sort((a,b)=>a.start.localeCompare(b.start))){
+      const last=merged[merged.length-1]
+      if(last && b.start<=last.end){ if(b.end>last.end)last.end=b.end }
+      else merged.push({start:b.start,end:b.end})
+    }
+    let start=first,lastEnd=null
+    for(const b of merged){
+      const a=Date.parse(b.start),z=Date.parse(b.end)
+      if(z<=first){lastEnd=z;continue}
+      if(a>=start+30*day)break
+      if(z>start)start=z
+    }
+    units[key]=merged.filter(b=>b.end>iso(today)).map(b=>({start:b.start<iso(today)?iso(today):b.start,end:b.end}))
+    if(start>=first+1095*day)continue
+    // A gap is measured only from an observed release. Missing history
+    // provides no evidence of a long vacancy. Never publish this value.
+    const since=start===first && lastEnd!==null?lastEnd:start
+    picks.push({key,start,since})
+  }
+  picks.sort((a,b)=>a.start-b.start || a.since-b.since || a.key.localeCompare(b.key))
+  return {generatedAt:now.toISOString(),units,featured:picks.slice(0,3).map(x=>x.key)}
+}
+
+let liveWindows=new Map();
+let topHomes=[];
+async function loadCurrent(){
+  const units=window.BROADLINE_UNITS;
+  const rows=await Promise.all(Object.entries(units).map(async([key,u])=>{
+    if(u.inquiryOnly)return {key};
+    const ranges=u.directLet?directBusyRanges(u.directLet):await fetchBusyRanges(u.icalId,u.blocked);
+    return {key,ranges};
+  }));
+  const result=calendarSnapshot(rows);
+  liveWindows=new Map(Object.entries(result.units));
+  topHomes=result.featured;
+}
+function selectedHomes(){return topHomes}
+function currentRanges(key){return liveWindows.get(key)||null}
 if (typeof window !== 'undefined') {
   window.BroadlineAvailability = {
-    fetchBusyRanges,
+    loadCurrent, selectedHomes, currentRanges, fetchBusyRanges,
     directBusyRanges,
     isDateBusy,
     earliestAvailable,
