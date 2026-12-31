@@ -55,19 +55,27 @@
         }
       }
     }
-    button.onclick=()=>{
-      const expanded = find('.results').classList.toggle('with-map')
+    const results = find('.results')
+    const desktop = window.matchMedia('(min-width: 1025px) and (hover: hover) and (pointer: fine)')
+    function showMap(expanded) {
+      results.classList.toggle('with-map', expanded)
       button.setAttribute('aria-pressed',expanded)
       find('#mapmode span').textContent = expanded?'Hide map':'Show map'
       tally()
     }
+    button.onclick = () => showMap(!results.classList.contains('with-map'))
+    function defaultMapView() {
+      showMap(desktop.matches && typeof L !== 'undefined')
+    }
+    if (desktop.addEventListener) desktop.addEventListener('change', defaultMapView)
+    else desktop.addListener(defaultMapView)
     area.addEventListener('change',tally)
     beds.addEventListener('change',tally)
     new MutationObserver(tally).observe(find('#ds-x'),{attributes:true,attributeFilter:['hidden']})
     find('#resetall').onclick=()=>{area.value=beds.value='';find('#ds-x').click();applyFilters();tally()}
     applyFilters()
     if (/^\d{4}-\d\d-\d\d$/.test(params.get('move')) && new Date(params.get('move')+'T23:59')>=new Date()) dsPick(params.get('move'))
-    tally()
+    defaultMapView()
     passDate()
   }
   const requested = new URLSearchParams(location.search).get('move')
