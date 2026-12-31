@@ -461,7 +461,7 @@
       this.el.innerHTML =
         '<div class="bk-card"><div class="bk-eyebrow">Received</div>' +
         '<h3>Thanks — you\'re in the queue</h3>' +
-        '<p class="bk-sub">We have your dates for ' + esc(u.name) + ' ' + esc(u.unitLabel) + '. ' +
+        '<p class="bk-sub">We have your dates for ' + esc(u.name) + ' ' + esc(u.publicId || '') + '. ' +
         'You\'ll receive your application link by email shortly — credit check and documents are handled there.</p>' +
         '<div class="bk-msg info">Questions in the meantime? Email <a href="mailto:Info@broadlineliving.com" style="color:inherit;text-decoration:underline">Info@broadlineliving.com</a> or call <a href="tel:+19148268575" style="color:inherit;text-decoration:underline">(914) 826-8575</a>.</div></div>';
       return;
@@ -479,7 +479,7 @@
         '<div class="bk-card">' +
         '<div class="bk-eyebrow">Check price &amp; availability</div>' +
         '<h3>Inquiry only</h3>' +
-        '<p class="bk-sub">' + esc(u.name) + ' ' + esc(u.unitLabel) + ' isn\'t open for instant booking.</p>' +
+        '<p class="bk-sub">' + esc(u.name) + ' ' + esc(u.publicId || '') + ' isn\'t open for instant booking.</p>' +
         '<div class="bk-status soon"><span class="dot"></span><span>' + INQUIRY_STATUS[inqReason] + '</span></div>' +
         '<div class="bk-msg info">Send us the dates you have in mind and we\'ll come back with availability and a price.</div>' +
         '<button type="button" class="bk-cta" data-act="inquire">Inquire about this home</button>' +
@@ -950,7 +950,7 @@
 
     var h = '<div class="bk-card"><div class="bk-eyebrow">Inquiry</div>';
     h += '<h3>' + (dated ? 'Inquire about these dates' : 'Inquire about this home') + '</h3>';
-    h += '<p class="bk-sub">' + esc(u.name) + ' ' + esc(u.unitLabel) +
+    h += '<p class="bk-sub">' + esc(u.name) + ' ' + esc(u.publicId || '') +
          (dated ? ' · ' + fmtShort(this.moveIn) + ' → ' + fmtShort(this.moveOut) : '') +
          (priced
            ? '<br><strong style="color:var(--ink)">' + fmtMoney(q.monthlyRate) + '/month</strong> · ' + fmtMoney(q.total) + ' total · ' +
@@ -1076,7 +1076,7 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
     }
     modal.querySelector('.mh-name').textContent = u.name;
-    modal.querySelector('.mh-unit').textContent = u.unitLabel;
+    modal.querySelector('.mh-unit').textContent = u.publicId || '';
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
     mount(document.getElementById('bk-modal-mount'), unitKey);

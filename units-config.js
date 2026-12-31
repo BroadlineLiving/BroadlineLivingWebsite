@@ -17,7 +17,8 @@
    intentionally excluded — no live calendar, no instant quote.
 
    FIELDS
-     name / unitLabel      display only
+     name / unitLabel      building and original label for staff inquiries
+     publicId              verified Broadline U-number for public display
      ruPropertyId          Rentals United PropertyID. Only used as the key
                            for looking up published rates.
      icalId                Id of the home's Andora "Export-only" calendar link
@@ -86,6 +87,7 @@ const BROADLINE_UNITS = {
   "thompson-b": {
     name: "59 Thompson Street",
     unitLabel: "Unit B",
+    publicId: "U-19",
     ruPropertyId: "5204221",
     icalId: "uXnZaVuzWhJYmZc7cghxYx",
     rooms: 1,                    // studio
@@ -94,6 +96,7 @@ const BROADLINE_UNITS = {
   "waterside-30-22f": {
     name: "30 Waterside Plaza",
     unitLabel: "Unit 22F",
+    publicId: "U-16",
     ruPropertyId: "5011089",
     icalId: "0PoMa1H5EijJisrnsmnBuB",
     rooms: 4,                    // 3BR
@@ -106,6 +109,7 @@ const BROADLINE_UNITS = {
   "waterside-10-31f": {
     name: "10 Waterside Plaza",
     unitLabel: "Unit 31F",
+    publicId: "U-17",
     ruPropertyId: "5426310",
     icalId: "7iShVTRPtAL4wzXoXTF31L",
     rooms: 4,                    // 3BR
@@ -114,6 +118,7 @@ const BROADLINE_UNITS = {
   "waterside-10-20b": {
     name: "10 Waterside Plaza",
     unitLabel: "Unit 20B",
+    publicId: "U-49",
     ruPropertyId: "6965728",
     icalId: "DYo3usSVyCNx9bBuPO3Qxq",
     rooms: 3,                    // 2BR
@@ -122,6 +127,7 @@ const BROADLINE_UNITS = {
   "axel-24g": {
     name: "The Axel",
     unitLabel: "Unit 24G",
+    publicId: "U-13",
     ruPropertyId: "5011093",
     icalId: "kCMnbHXJULRcQJWTPUWw6K",
     rooms: 2,                    // 1BR
@@ -130,6 +136,7 @@ const BROADLINE_UNITS = {
   "axel-21b": {
     name: "The Axel",
     unitLabel: "Unit 21B",
+    publicId: "U-14",
     ruPropertyId: "5011094",
     icalId: "yem3LE2SBfZrYdyqU3OdGl",
     rooms: 2,                    // 1BR
@@ -138,6 +145,7 @@ const BROADLINE_UNITS = {
   "axel-27b": {
     name: "The Axel",
     unitLabel: "Unit 27B",
+    publicId: "U-15",
     ruPropertyId: "5011097",
     icalId: "lgtgVIJUmnVbWFjOtKiy0o",
     rooms: 2,                    // 1BR
@@ -146,6 +154,7 @@ const BROADLINE_UNITS = {
   "rivington-10": {
     name: "7 Rivington Street",
     unitLabel: "Unit 10",
+    publicId: "U-18",
     ruPropertyId: "5011099",
     icalId: "6iTINZazmPAR4ywM2R9KeV",
     rooms: 3,                    // 2BR
@@ -157,6 +166,7 @@ const BROADLINE_UNITS = {
   "aurora-2301": {
     name: "The Aurora",
     unitLabel: "Unit 2301",
+    publicId: "U-20",
     ruPropertyId: "5400606",
     icalId: "5vfdd5DS0U7bZqFtKwKpgy",
     rooms: 1,                    // studio
@@ -165,6 +175,7 @@ const BROADLINE_UNITS = {
   "sheridan-10a": {
     name: "The Shenandoah",
     unitLabel: "Unit 10A",
+    publicId: "U-22",
     ruPropertyId: "5777690",
     icalId: "wF8ZwQsrJbJgZlmT62MUlA",
     rooms: 2,                    // 1BR
@@ -173,6 +184,7 @@ const BROADLINE_UNITS = {
   "sheridan-9e": {
     name: "The Shenandoah",
     unitLabel: "Unit 9E",
+    publicId: "U-34",
     ruPropertyId: "6533993",
     icalId: "NmZmMO4hzB6Yfl9e4GpKZI",
     rooms: 1,                    // studio
@@ -183,6 +195,7 @@ const BROADLINE_UNITS = {
   "east-77th-2c": {
     name: "324 East 77th Street",
     unitLabel: "Unit 2C",
+    publicId: "U-35",
     ruPropertyId: "6613993",
     icalId: "4KHVGy0vPyAKACrBqrtTqT",
     rooms: 2,                    // 1BR
@@ -193,6 +206,7 @@ const BROADLINE_UNITS = {
   "battery-117": {
     name: "Riverwatch",
     unitLabel: "Unit 117",
+    publicId: "U-36",
     ruPropertyId: "6632867",
     icalId: "DTfXy8hpotp2Dylce1cm3P",
     rooms: 1,                    // alcove studio
@@ -201,6 +215,7 @@ const BROADLINE_UNITS = {
   "monterey-php": {
     name: "The Monterey",
     unitLabel: "Unit PHP",
+    publicId: "U-50",
     ruPropertyId: "6972681",
     icalId: "ZCn1P6bLuyMQpIzRMPLOaE",
     rooms: 2,                    // 1BR (junior one-bedroom)
@@ -209,6 +224,7 @@ const BROADLINE_UNITS = {
   "monterey-28m": {
     name: "The Monterey",
     unitLabel: "Unit 28M",
+    publicId: "U-52",
     ruPropertyId: "6973902",
     icalId: "dw2qtmmVQo5LMtRlI18LQO",
     rooms: 2,                    // 1BR
@@ -217,6 +233,7 @@ const BROADLINE_UNITS = {
   "knox-4b": {
     name: "The Knox",
     unitLabel: "Unit 4B",
+    publicId: "U-51",
     ruPropertyId: "6973738",
     icalId: "PSF9UQMmc3ayKSQTspWwVF",
     rooms: 2,                    // 1BR
@@ -225,6 +242,7 @@ const BROADLINE_UNITS = {
   "knox-6b": {
     name: "The Knox",
     unitLabel: "Unit 6B",
+    publicId: "U-38",
     ruPropertyId: "6715561",
     icalId: "YDEQtz8VID9A78nXEmvpnu",
     rooms: 2,                    // 1BR
@@ -233,6 +251,7 @@ const BROADLINE_UNITS = {
   "knox-7b": {
     name: "The Knox",
     unitLabel: "Unit 7B",
+    publicId: "U-39",
     ruPropertyId: "6740065",
     icalId: "G6YcROKFdTCfKfKRiqJwv5",
     rooms: 2,                    // 1BR
@@ -241,6 +260,7 @@ const BROADLINE_UNITS = {
   "pacific-504": {
     name: "Pacific House",
     unitLabel: "Unit 504",
+    publicId: "U-37",
     ruPropertyId: "6667272",
     icalId: "TAAWwA7Q3uXSRWTaYJofS7",
     rooms: 2,                    // 1BR
@@ -249,6 +269,7 @@ const BROADLINE_UNITS = {
   "sheridan-10f": {
     name: "The Shenandoah",
     unitLabel: "Unit 10F",
+    publicId: "U-33",
     ruPropertyId: "6494950",
     icalId: "2JaXe9OZdPtJKI76jYAFQa",
     rooms: 3,                    // 2BR
@@ -257,6 +278,7 @@ const BROADLINE_UNITS = {
   "atlas-34h": {
     name: "Atlas New York",
     unitLabel: "Unit 34H",
+    publicId: "U-23",
     ruPropertyId: "5957043",
     icalId: "JGa1S5w4dJGWAj8mesiT73",
     rooms: 3,                    // flex 2BR — living room + 2 bedrooms
@@ -265,6 +287,7 @@ const BROADLINE_UNITS = {
   "atlas-39h": {
     name: "Atlas New York",
     unitLabel: "Unit 39H",
+    publicId: "U-24",
     ruPropertyId: "5957163",
     icalId: "aFYJ35lYewlHzQXfAlTKW9",
     rooms: 3,                    // flex 2BR — living room + 2 bedrooms
@@ -273,6 +296,7 @@ const BROADLINE_UNITS = {
   "atlas-12e": {
     name: "Atlas New York",
     unitLabel: "Unit 12E",
+    publicId: "U-30",
     ruPropertyId: "6442281",
     icalId: "jCu31jjbqsvQwFgbRUVNiO",
     rooms: 2,                   // 1BR
@@ -281,6 +305,7 @@ const BROADLINE_UNITS = {
   "atlas-12b": {
     name: "Atlas New York",
     unitLabel: "Unit 12B",
+    publicId: "U-31",
     ruPropertyId: "6442498",
     icalId: "9qRRXtSECqPmiXVxHG1XaA",
     rooms: 3,                   // 2BR
@@ -289,6 +314,7 @@ const BROADLINE_UNITS = {
   "atlas-34b": {
     name: "Atlas New York",
     unitLabel: "Unit 34B",
+    publicId: "U-32",
     ruPropertyId: "6442620",
     icalId: "FgmOiha7vkU2n81Cpgu8eP",
     rooms: 3,                   // 2BR
@@ -297,6 +323,7 @@ const BROADLINE_UNITS = {
   "mott-4": {
     name: "223 Mott Street",
     unitLabel: "Unit 4",
+    publicId: "U-25",
     ruPropertyId: "6066885",
     icalId: "4k4FOSOv0CEhZbBfwyXqcS",
     rooms: 2,                    // 1BR
@@ -305,6 +332,7 @@ const BROADLINE_UNITS = {
   "mott-7": {
     name: "223 Mott Street",
     unitLabel: "Unit 7",
+    publicId: "U-40",
     ruPropertyId: "6780697",
     icalId: "FxozvMHyXQKLBV3JuDd0FP",
     rooms: 2,                    // 1BR
@@ -313,6 +341,7 @@ const BROADLINE_UNITS = {
   "park-row-8e": {
     name: "15 Park Row",
     unitLabel: "Unit 8E",
+    publicId: "U-26",
     ruPropertyId: "6198979",
     icalId: "GcebQJOxd0A3ocG1lJCIom",
     rooms: 2,                    // 1BR
@@ -321,6 +350,7 @@ const BROADLINE_UNITS = {
   "park-row-17g": {
     name: "15 Park Row",
     unitLabel: "Unit 17G",
+    publicId: "U-27",
     ruPropertyId: "6240263",
     icalId: "oo390yN6oSsRyuXmPKExJX",
     rooms: 1,                    // studio
@@ -329,6 +359,7 @@ const BROADLINE_UNITS = {
   "park-row-17f": {
     name: "15 Park Row",
     unitLabel: "Unit 17F",
+    publicId: "U-28",
     ruPropertyId: "6278876",
     icalId: "0SG3Qc80WMbEORX6moMfzW",
     rooms: 2,                    // 1BR
@@ -337,6 +368,7 @@ const BROADLINE_UNITS = {
   "park-row-5c": {
     name: "15 Park Row",
     unitLabel: "Unit 5C",
+    publicId: "U-41",
     ruPropertyId: "6834092",
     icalId: "yfE0GjZlC1VhsZ5dauvTjf",
     rooms: 2,                    // 1BR
@@ -345,6 +377,7 @@ const BROADLINE_UNITS = {
   "park-row-6a": {
     name: "15 Park Row",
     unitLabel: "Unit 6A",
+    publicId: "U-53",
     ruPropertyId: null,          // not on Rentals United
     inquiryOnly: true,           // no published rates or calendar feed yet
     rooms: 2,                    // 1BR
@@ -353,6 +386,7 @@ const BROADLINE_UNITS = {
   "park-row-14g": {
     name: "15 Park Row",
     unitLabel: "Unit 14G",
+    publicId: "U-42",
     ruPropertyId: "6834227",
     icalId: "Sr6vbCuoNCIzsXMgr0ed4e",
     rooms: 1,                    // studio
@@ -361,6 +395,7 @@ const BROADLINE_UNITS = {
   "park-ave-7o": {
     name: "Monterey at Park",
     unitLabel: "Unit 7O",
+    publicId: "U-43",
     ruPropertyId: "6876305",
     icalId: "K32DxoSik7TJcxBaVjZ1Bj",
     rooms: 1,                    // studio
@@ -369,6 +404,7 @@ const BROADLINE_UNITS = {
   "park-ave-11j": {
     name: "Monterey at Park",
     unitLabel: "Unit 11J",
+    publicId: "U-44",
     ruPropertyId: "6877864",
     icalId: "HoEb4eOf2RQsbNkYpqSpOJ",
     rooms: 1,                    // studio
@@ -377,6 +413,7 @@ const BROADLINE_UNITS = {
   "park-ave-10a": {
     name: "Monterey at Park",
     unitLabel: "Unit 10A",
+    publicId: "U-45",
     ruPropertyId: "6922364",
     icalId: "ry5jERrPOx0pGYEfzG4Clp",
     rooms: 1,                    // studio
@@ -385,6 +422,7 @@ const BROADLINE_UNITS = {
   "tribeca-1622": {
     name: "Tribeca House",
     unitLabel: "Unit 1622",
+    publicId: "U-47",
     ruPropertyId: "6950063",
     icalId: "HmNL95FpJgZEXfZAxGPB7T",
     rooms: 1,                    // studio
@@ -393,6 +431,7 @@ const BROADLINE_UNITS = {
   "spring-6": {
     name: "51 Spring Street",
     unitLabel: "Unit 6",
+    publicId: "U-46",
     ruPropertyId: "6951277",
     icalId: "zHYCgdzV68NMxznj6W4QGV",
     rooms: 2,                    // 1BR
@@ -401,6 +440,7 @@ const BROADLINE_UNITS = {
   "hollingsworth-518": {
     name: "Hollingsworth",
     unitLabel: "Unit 518",
+    publicId: "U-48",
     ruPropertyId: "6954975",
     icalId: "Wwo3MlIwiUXxGpQLLeyVWC",
     rooms: 2,                    // 1BR
@@ -409,6 +449,7 @@ const BROADLINE_UNITS = {
   "lawrence-2404": {
     name: "Lawrence Tower",
     unitLabel: "Unit 2404",
+    publicId: "U-29",
     ruPropertyId: "6339688",
     icalId: "JOCDF9gDS4UsNo4QqwqRnK",
     rooms: 2,                    // 1BR
@@ -417,6 +458,7 @@ const BROADLINE_UNITS = {
   "lawrence-2401": {
     name: "Lawrence Tower",
     unitLabel: "Unit 2401",
+    publicId: "U-21",
     ruPropertyId: "5676646",
     icalId: "a4YlwL7xMCMqq5DWaYF2wu",
     rooms: 2,                    // 1BR

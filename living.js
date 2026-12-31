@@ -38,7 +38,7 @@
     new MutationObserver(passDate).observe(find('#ds-label'),{childList:true})
     function tally() {
       const shown = all('.pcard').filter(el=>el.style.display!=='none')
-      find('#tally').textContent = shown.length ? shown.length+' home'+(shown.length===1?'':'s') : 'No matching homes'
+      find('#tally').hidden = shown.length > 0
       find('#resetall').hidden = !(area.value || beds.value || !find('#ds-x').hidden)
       if (typeof L!=='undefined') {
         const visible = new Set(shown.map(el=>el.dataset.bld))

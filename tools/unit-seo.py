@@ -11,7 +11,9 @@ for f in sorted(glob.glob("*.html")):
     if 'class="ladr"' not in s: continue
     bld = html.unescape(g(r'<h1>([^<]*)', s))
     unit = html.unescape(g(r'class="unit">([^<]*)', s))
-    unitno = re.sub(r'^Unit\s+', '', unit).split('·')[0].strip()
+    unitno = unit.split('·')[0].strip()
+    if not re.fullmatch(r'U-[1-9][0-9]*', unitno):
+        raise ValueError(f'{f} needs a verified Broadline U-number')
     hood = html.unescape(g(r'class="hood">([^<]*)', s))
     meta = re.sub(r'<[^>]+>', ' ', g(r'class="meta">(.*?)</div>', s)).split()
     meta = " ".join(meta)
@@ -30,11 +32,11 @@ for f in sorted(glob.glob("*.html")):
     url = B + f
     ld = [{
       "@context": "https://schema.org", "@type": "Apartment",
-      "name": f"{bld}, Unit {unitno}", "description": desc, "url": url,
+      "name": f"{bld}, {unitno}", "description": desc, "url": url,
       "image": imgs,
       "numberOfRooms": max(beds, 1), "numberOfBedrooms": beds,
       "numberOfBathroomsTotal": float(mba.group(1)) if mba else 1,
-      "address": {"@type": "PostalAddress", "streetAddress": f"{st}, Unit {unitno}",
+      "address": {"@type": "PostalAddress", "streetAddress": st,
                   "addressLocality": cty, "addressRegion": state, "postalCode": zipc, "addressCountry": "US"},
       "containedInPlace": {"@type": "Residence", "name": bld, "address": {"@type": "PostalAddress",
                   "streetAddress": st, "addressLocality": cty, "addressRegion": state, "postalCode": zipc, "addressCountry": "US"}},
@@ -43,7 +45,7 @@ for f in sorted(glob.glob("*.html")):
       "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": B},
         {"@type": "ListItem", "position": 2, "name": "Availability", "item": B + "availability.html"},
-        {"@type": "ListItem", "position": 3, "name": f"{bld}, Unit {unitno}", "item": url}]}]
+        {"@type": "ListItem", "position": 3, "name": f"{bld}, {unitno}", "item": url}]}]
     block = "".join(f'<script type="application/ld+json">\n{json.dumps(x, indent=2, ensure_ascii=False)}\n</script>\n' for x in ld)
     t = html.escape(title, quote=True)
     s = re.sub(r'<title>[^<]*</title>', f'<title>{t}</title>', s, 1)
@@ -53,7 +55,8 @@ for f in sorted(glob.glob("*.html")):
         s = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1)+imgs[0], s, 1)
         s = re.sub(r'(<meta name="twitter:image" content=")[^"]*', lambda m: m.group(1)+imgs[0], s, 1)
     s = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', s, flags=re.S)
-    s = s.replace('</head>', block + '</head>', 1)
+    anchor = '<link rel="stylesheet" href="living.css' if 'href="living.css' in s else '</head>'
+    s = s.replace(anchor, block + anchor, 1)
     open(f, 'w').write(s)
     out.append((f, title, len(imgs)))
 for o in out: print(*o, sep=" | ")

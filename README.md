@@ -85,12 +85,13 @@ that key.
 
 ## 4. units-config.js
 
-One entry per bookable unit. 22 entries today.
+One entry per bookable unit.
 
 ```js
 "sheridan-10f": {
   name: "The Shenandoah",       // display only
-  unitLabel: "Unit 10F",        // display only
+  unitLabel: "Unit 10F",        // staff inquiry routing
+  publicId: "U-33",             // public label verified against the master sheet
   ruPropertyId: "6494950",      // Rentals United ID. Only the key used to
                                 // look up published rates
   icalId: "2JaXe9OZdPtJKI76jYAFQa",  // Andora Export-only calendar link id
@@ -149,7 +150,7 @@ the old value, silently.** If you touch pricing config, check both.
 
 ---
 
-## 6. Adding a unit — the five edit points
+## 6. Adding a unit
 
 Worked example: `sheridan-10f`, added 12 Oct 2026. Copy the closest existing
 page (same building if there is one).
@@ -168,7 +169,7 @@ the "View All N Photos" count, the description, both amenity lists.
 
 **3. `units-config.js`** — one entry (§4).
 
-**4. `availability.html`** — **two** places:
+**4. `index.html` and `availability.html`** — update both places on each page. Use the verified U-number for the card and map label, following AGENTS.md §5.
    - a `.pcard` in the grid (`data-id`, `data-bld`, `data-hood`, `data-beds`)
    - a row in that building's `units:[…]` array, which drives the map popup
 
@@ -179,6 +180,8 @@ share image and schema.org data on every unit page) then
 `python3 tools/build-landing-pages.py .` (rebuilds the `furnished-*.html`
 landing pages from the unit pages). A neighborhood gets its own landing page
 once it has 2 units; add that new page to `sitemap.xml`.
+
+Keep `furnished-studios-nyc.html` in place as the landing-page template. Refresh the hashes of changed inline scripts, then run `python3 tools/check-unit-ids.py .`. The validator checks local consistency. The master sheet is the source of truth for new public IDs.
 
 Then verify locally before pushing:
 

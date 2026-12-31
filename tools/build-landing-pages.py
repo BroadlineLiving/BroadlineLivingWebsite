@@ -13,6 +13,8 @@ for f in sorted(glob.glob("*.html")):
     hood=html.unescape(g(r'class="hood">([^<]*)',s))
     mb=re.search(r'(\d+) Beds?',meta); beds=0 if 'Studio' in meta else int(mb.group(1))
     photos=re.findall(r"'([^']+\.(?:jpe?g|png|webp)(?:\?[^']*)?)'",g(r'const photos = \[(.*?)\];',s,''),re.I)
+    if not re.match(r'U-[1-9][0-9]*(?:$|\s+·)',html.unescape(g(r'class="unit">([^<]*)',s,''))):
+        raise ValueError(f'{f} needs a verified Broadline U-number')
     units.append(dict(f=f,bld=html.unescape(g(r'<h1>([^<]*)',s)),unit=html.unescape(g(r'class="unit">([^<]*)',s)),
         hood=hood,area=hood.split(",")[0].strip(),boro="Brooklyn" if "Brooklyn" in hood else "Manhattan",
         meta=meta,beds=beds,img=cardimg.get(f,photos[0])))
@@ -32,11 +34,12 @@ for key,lab,fn in [("studios","Studios",lambda b:b==0),("1-bedroom","1 Bedroom",
     us=[u for u in units if fn(u["beds"])]
     h1=f"Furnished Studios in NYC" if key=="studios" else f"Furnished {lab} Apartments in NYC"
     pages.append(dict(slug=f"furnished-{key}-nyc.html",h1=h1,label=h1.replace(" in NYC","").replace("Furnished ",""),group="type",place="New York City",units=us))
-about=open("about.html").read()
-lines=about.split("\n")
-head_end=about.index("<section class=\"page-hero wrap\">")
-foot_start=about.index("<footer>")
-headpart=about[:head_end]; footpart=about[foot_start:]
+# Keep the listing layout and its security policy when regenerating category pages.
+template=open("furnished-studios-nyc.html").read()
+template=re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', template, flags=re.S)
+head_end=template.index("<section class=\"page-hero wrap\">")
+foot_start=template.index("<footer>")
+headpart=template[:head_end]; footpart=template[foot_start:]
 headpart=headpart.replace(' class="active"','')
 def nav_links(cur):
     out=[]
@@ -67,7 +70,7 @@ CSS="""<style>
 for p in pages:
     n=len(p["units"]); url=B+p["slug"]
     title=f'{p["h1"]} | Broadline Living'
-    desc=f'{n} fully furnished, move-in-ready apartments in {p["place"]}. Flexible leases, premium finishes and personal service from Broadline Living.'
+    desc=f'Fully furnished, move-in-ready apartments in {p["place"]}. Flexible leases, premium finishes and personal service from Broadline Living.'
     h=headpart
     h=re.sub(r'<title>[^<]*</title>',f'<title>{html.escape(title)}</title>',h)
     for prop in ['name="description"','property="og:description"','name="twitter:description"']:
@@ -79,13 +82,13 @@ for p in pages:
     for prop in ['property="og:image"','name="twitter:image"']:
         h=re.sub(rf'(<meta {prop} content=")[^"]*',lambda m:m.group(1)+B+p["units"][0]["img"],h)
     h=re.sub(r'<style>.*?</style>\n?','',h,flags=re.S)
-    ld=[{"@context":"https://schema.org","@type":"ItemList","name":p["h1"],"numberOfItems":n,
+    ld=[{"@context":"https://schema.org","@type":"ItemList","name":p["h1"],
          "itemListElement":[{"@type":"ListItem","position":i+1,"url":B+u["f"],"name":f'{u["bld"]}, {u["unit"]}'} for i,u in enumerate(p["units"])]},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
          {"@type":"ListItem","position":1,"name":"Home","item":B},
          {"@type":"ListItem","position":2,"name":"Availability","item":B+"availability.html"},
          {"@type":"ListItem","position":3,"name":p["h1"],"item":url}]}]
-    h=h.replace("</head>",CSS+"".join(f'<script type="application/ld+json">\n{json.dumps(x,indent=2)}\n</script>\n' for x in ld)+"</head>")
+    h=h.replace('<link rel="stylesheet" href="living.css',CSS+"".join(f'<script type="application/ld+json">\n{json.dumps(x,indent=2)}\n</script>\n' for x in ld)+'<link rel="stylesheet" href="living.css',1)
     cards="\n".join(f'''    <a class="lp-card" href="{u["f"]}"><img src="{u["img"]}" alt="Furnished {('studio' if u['beds']==0 else str(u['beds'])+' bedroom')} apartment at {html.escape(u["bld"])}, {html.escape(u["hood"])}" loading="lazy" width="600" height="360"><div class="body"><div class="name">{html.escape(u["bld"])}</div><div class="unit">{u["unit"]}</div><div class="hood">{html.escape(u["hood"])}</div><div class="meta">{u["meta"]}</div></div></a>''' for u in p["units"])
     body=f'''<section class="page-hero wrap">
   <p class="eyebrow">Furnished Rentals &middot; New York City</p>

@@ -69,17 +69,26 @@ display value.
 
 ---
 
-## 5. Adding or changing a unit touches five places
+## 5. Adding or changing a unit
 
 1. Photo folder `<slug>-git/`
 2. The page `<key>.html`, copied from the closest existing unit
 3. `units-config.js`
-4. `availability.html`, in **two** spots: the `.pcard` in the grid and the row
+4. Both `index.html` and `availability.html`, each in **two** spots: the `.pcard` in the grid and the row
    in that building's `units:[…]` array that drives the map popup
 5. `sitemap.xml`
 
-Miss number 4 and the unit is invisible on the availability page or missing from
-the map. See README §6 for the full substitution list inside the page.
+6. Rebuild the listing metadata and category pages using README §6.
+
+### Public unit labels
+
+Match **both building and apartment** to one row in the master sheet's Units tab and use its Runy ID (column D, format `U-#`). Confirm the row against the complete address if building names differ. Get clarification for missing or ambiguous matches. Never derive a U-number from a row position or the last listing.
+
+Use the exact U-number on both cards, in both map entries, on the detail page and in the booking configuration's `publicId` where applicable. Keep the internal `unitLabel` for staff inquiries. Keep apartment numbers out of guest-facing labels and use only the street in structured postal addresses. Leave the portfolio count and map counts off. Keep the desktop map on and mobile map optional. Preserve the listing keys, links and integration IDs for existing apartments.
+
+For a new bookable listing, confirm its own calendar, application mapping and published rates through the existing workflow. The U-number is a display label. It cannot replace any of those keys. Preserve inquiry-only listings.
+
+After editing inline scripts, update only the corresponding SHA-256 hashes in each page's content security policy. Keep script restrictions intact. From the repository root run `python3 tools/check-unit-ids.py .` after generating the pages. This checks consistency across the site. Verify the actual U-number separately against the sheet.
 
 ---
 
